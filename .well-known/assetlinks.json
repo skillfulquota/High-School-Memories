@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.skillfulquota.highschoolmemories",
+      "sha256_cert_fingerprints": [
+        "<!-- Replace this string with your production Android keystore SHA-256 fingerprint generated during Bubblewrap or PWABuilder signing -->"
+      ]
+    }
+  }
+]

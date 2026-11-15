@@ -6,6 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JBNSTS - Memories</title>
     <link rel="stylesheet" href="jbnsts-gall.css">
+    <link rel="stylesheet" href="pwa.css">
+    <meta name="theme-color" content="#071B2D">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Memories">
     <meta name="description"
         content="Hey there! Explore the gellery of our High School Memories. Let's make them unforgettable together.">
     <link rel="icon" type="image/ico" href="favicon/favicon.ico">
@@ -14,14 +20,14 @@
 
     <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
 
-    <link rel="manifest" href="favicon/site.webmanifest">
+    <link rel="manifest" href="site.webmanifest">
 </head>
 
 <body>
     <!--navbar section-->
     <header class="navbar">
         <nav class="navcontainer">
-            <a href="#" class="brand">
+            <a href="index.html" class="brand">
                 <img src="High School Memories Emblem.png" alt="sitelogo">
                 <span>High School Memories</span>
             </a>
@@ -38,6 +44,16 @@
                     <a href="#footer">Credits</a>
                     <a href="privacy.html">Privacy & Complaints</a>
                     <a href="https://github.com/skillfulquota/High-School-Memories" target="_blank">Github ➹</a>
+                    <div class="pwa-install-item" id="pwaInstallItem" style="display: none;">
+                        <button id="pwaInstallBtn" class="pwa-install-btn" type="button" aria-label="Install High School Memories App">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            <span>Install App</span>
+                        </button>
+                    </div>
                 </div>
             </details>
         </nav>
@@ -120,8 +136,9 @@
     <script>
         const images = ["IMG-20250318-WA0020.jpg", "20241129_230634-COLLAGE.jpg", "IMG-20250320-WA0009.jpg", "4F42310A-4B52-4BC9-AA43-9069FBF0897F_4_5005_c.jpeg", "20250401_125228-COLLAGE.jpg", "IMG-20250318-WA0022.jpg", "IMG-20250320-WA0010.jpg", "IMG-20241027-WA0061.jpg", "IMG-20250318-WA0023.jpg", "IMG-20250321-WA0002(1).jpg", "IMG-20241027-WA0064~2.jpg", "IMG-20250318-WA0024.jpg", "IMG-20250321-WA0003.jpg", "IMG-20241027-WA0066.jpg", "IMG-20250318-WA0028.jpg", "IMG-20250321-WA0005.jpg", "IMG-20241027-WA0068.jpg", "IMG-20250319-WA0002.jpg", "IMG-20250321-WA0006.jpg", "IMG-20250318-WA0002.jpg", "IMG-20250320-WA0001.jpg", "IMG-20250321-WA0009.jpg", "IMG-20250318-WA0003.jpg", "IMG-20250320-WA0002-COLLAGE.jpg", "IMG-20250321-WA0012.jpg", "IMG-20250318-WA0007.jpg", "IMG-20250320-WA0002(1).jpg", "IMG-20250321-WA0013.jpg", "IMG-20250318-WA0008.jpg", "IMG-20250320-WA0003.jpg", "IMG-20250321-WA0015.jpg", "IMG-20250318-WA0012.jpg", "IMG-20250320-WA0004.jpg", "IMG-20250321-WA0020.jpg", "IMG-20250318-WA0014 (2).jpg", "IMG-20250320-WA0005 (2).jpg", "IMG-20250321-WA0021 (2).jpg", "IMG-20250318-WA0014.jpg", "IMG-20250320-WA0005.jpg", "IMG-20250321-WA0021.jpg", "IMG-20250318-WA0017.jpg", "IMG-20250320-WA0006 (2).jpg", "IMG-20250321-WA0023 (2).jpg", "IMG-20250318-WA0019 (2).jpg", "IMG-20250320-WA0006.jpg", "IMG-20250321-WA0023.jpg", "IMG-20250318-WA0019 (3).jpg", "IMG-20250320-WA0008 (2).jpg", "IMG-20250318-WA0019.jpg", "IMG-20250320-WA0008.jpg"];
 
-        document.getElementById('masonry').innerHTML = images.map(f => `<div class="item"><img src="jbnsts/${encodeURI(f)}" loading="lazy"></div>`).join('');
+        document.getElementById('masonry').innerHTML = images.map(f => `<div class="item"><img src="jbnsts/${encodeURI(f)}" alt="JBNSTS memory photograph" loading="lazy"></div>`).join('');
     </script>
+    <script src="pwa.js" defer></script>
 </body>
 
 </html>

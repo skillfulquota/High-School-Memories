@@ -5,14 +5,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>High School Memories | Privacy & Complaints</title>
+    <meta name="description" content="Privacy policy and photograph removal requests for High School Memories.">
     <link rel="stylesheet" href="privacy.css">
+    <link rel="stylesheet" href="pwa.css">
+    <meta name="theme-color" content="#071B2D">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Memories">
+
+    <link rel="icon" type="image/ico" href="favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+
+    <link rel="manifest" href="site.webmanifest">
 </head>
 
 <body>
     <!--navbar section-->
     <header class="navbar">
         <nav class="navcontainer">
-            <a href="#" class="brand">
+            <a href="index.html" class="brand">
                 <img src="High School Memories Emblem.png" alt="sitelogo">
                 <span>High School Memories</span>
             </a>
@@ -24,11 +38,21 @@
                 </summary>
                 <div class="dropdwncontents">
                     <a href="index.html">Home</a>
-                    <a href="#about">Description</a>
+                    <a href="index.html#description">Description</a>
                     <a href="index.html#galleries">Galleries</a>
                     <a href="#footer">Credits</a>
                     <a href="privacy.html">Privacy & Complaints</a>
                     <a href="https://github.com/skillfulquota/High-School-Memories" target="_blank">Github ➹</a>
+                    <div class="pwa-install-item" id="pwaInstallItem" style="display: none;">
+                        <button id="pwaInstallBtn" class="pwa-install-btn" type="button" aria-label="Install High School Memories App">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            <span>Install App</span>
+                        </button>
+                    </div>
                 </div>
             </details>
         </nav>
@@ -105,12 +129,7 @@
 
     </footer>
 
-
-
-
-
-
-   
+    <script src="pwa.js" defer></script>
 </body>
 
 </html>

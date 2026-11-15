@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>High School Memories | Offline</title>
+
+    <meta name="description" content="You are currently offline. Explore previously cached high school memories.">
+    <meta name="application-name" content="High School Memories">
+    <meta name="theme-color" content="#071B2D">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="icon" type="image/ico" href="favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+
+    <style>
+        .offline-container {
+            width: min(800px, 92%);
+            margin: 60px auto;
+            text-align: center;
+            background: var(--white);
+            padding: clamp(30px, 6vw, 60px);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(24, 38, 61, 0.08);
+        }
+
+        .offline-icon {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(185, 109, 84, 0.12);
+            color: var(--terracotta);
+            border-radius: 50%;
+        }
+
+        .offline-icon svg {
+            width: 38px;
+            height: 38px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .offline-title {
+            font-family: Georgia, serif;
+            font-size: clamp(1.8rem, 4vw, 2.4rem);
+            color: var(--navy);
+            margin: 12px 0;
+            line-height: 1.25;
+        }
+
+        .offline-desc {
+            font-size: 1.05rem;
+            color: var(--text);
+            line-height: 1.65;
+            max-width: 600px;
+            margin: 16px auto 28px;
+        }
+
+        .offline-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .btn-retry {
+            background: var(--navy);
+            color: #ffffff;
+            border: none;
+            padding: 13px 26px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.25s, transform 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-retry:hover {
+            background: var(--terracotta);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--navy);
+            border: 1.5px solid var(--navy);
+            padding: 12px 22px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: all 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-secondary:hover {
+            background: var(--navy);
+            color: #ffffff;
+        }
+
+        .offline-cached-box {
+            background: var(--cream);
+            border-radius: 14px;
+            padding: 22px;
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        .offline-cached-box h4 {
+            margin: 0 0 10px;
+            font-family: Georgia, serif;
+            color: var(--navy);
+            font-size: 1.1rem;
+        }
+
+        .offline-cached-box p {
+            margin: 0 0 14px;
+            font-size: 0.92rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .offline-cached-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .cached-pill {
+            background: var(--white);
+            color: var(--navy);
+            padding: 8px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            border: 1px solid rgba(24, 38, 61, 0.12);
+            transition: all 0.2s;
+        }
+
+        .cached-pill:hover {
+            background: var(--navy-light);
+            color: #ffffff;
+            border-color: var(--navy-light);
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: var(--terracotta);
+            background: rgba(185, 109, 84, 0.12);
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--terracotta);
+            border-radius: 50%;
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <nav class="nav-container">
+            <a href="index.html" class="brand">
+                <img src="High School Memories Emblem.png" alt="Site logo">
+                <span>High School Memories</span>
+            </a>
+
+            <details class="dropdown">
+                <summary>
+                    <span>Explore</span>
+                    <span class="arrow">▼</span>
+                </summary>
+                <div class="dropdown-menu">
+                    <a href="index.html">Home</a>
+                    <a href="jbnsts-gall.html">Galleries</a>
+                    <a href="privacy.html">Privacy & Complaints</a>
+                </div>
+            </details>
+        </nav>
+    </header>
+
+    <main>
+        <section class="offline-container">
+            <div class="offline-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <path d="M1 1l22 22"></path>
+                    <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"></path>
+                    <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"></path>
+                    <path d="M10.71 5.05A16 16 0 0 1 22.58 9"></path>
+                    <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"></path>
+                    <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                    <line x1="12" y1="20" x2="12.01" y2="20"></line>
+                </svg>
+            </div>
+
+            <div class="status-badge">
+                <span class="status-dot"></span>
+                <span>NO INTERNET CONNECTION</span>
+            </div>
+
+            <h1 class="offline-title">You're currently offline.</h1>
+
+            <p class="offline-desc">
+                It looks like your device is disconnected from the internet. Any pages and photographs you have previously loaded are safely cached and can still be viewed.
+            </p>
+
+            <div class="offline-actions">
+                <button type="button" class="btn-retry" onclick="window.location.reload()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="23 4 23 10 17 10"></polyline>
+                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                    </svg>
+                    Retry Connection
+                </button>
+                <a href="index.html" class="btn-secondary">Go to Homepage</a>
+                <a href="jbnsts-gall.html" class="btn-secondary">View Gallery</a>
+            </div>
+
+            <div class="offline-cached-box">
+                <h4>Previously Viewed Content</h4>
+                <p>
+                    Pages and photos you've previously browsed remain cached on your device. Uncached high-resolution gallery photos will load as soon as your connection is restored.
+                </p>
+                <div class="offline-cached-links">
+                    <a href="index.html" class="cached-pill">Home</a>
+                    <a href="jbnsts-gall.html" class="cached-pill">JBNSTS Gallery</a>
+                    <a href="privacy.html" class="cached-pill">Privacy Policy</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+        <div class="footer-content">
+            <h3>High School Memories.</h3>
+            <p>Designed & Developed by Sk Sakib</p>
+            <p>Made with HTML, CSS, and a little bit of creativity.</p>
+            <p class="footer-note">
+                A little website made for preserving valuable memories forever within the abyss of the World Wide Web.
+            </p>
+        </div>
+        <div class="copyright">
+            © 2026 | Project High School Memories
+        </div>
+    </footer>
+
+    <script>
+        // Automatically reload when connection is restored
+        window.addEventListener('online', () => {
+            window.location.reload();
+        });
+    </script>
+</body>
+
+</html>
