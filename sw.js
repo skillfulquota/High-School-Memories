@@ -1,6 +1,6 @@
 /* =========================================================================
    High School Memories - Production Progressive Web App Service Worker
-   Version: 2.2.0 (Cloudflare Clean URLs — extensionless routing)
+   Version: 2.2.1 (Upload validation and response confirmation)
    Scope: Root domain (/) on Cloudflare Pages.
 
    IMPORTANT: Cloudflare Pages Clean URLs is always active.
@@ -9,7 +9,7 @@
    extensionless URLs only, matching what Cloudflare actually serves.
    ========================================================================= */
 
-const CACHE_VERSION = 'hsm-v2.2.0';
+const CACHE_VERSION = 'hsm-v2.2.1';
 const STATIC_CACHE = `hsm-static-${CACHE_VERSION}`;
 const PAGES_CACHE = `hsm-pages-${CACHE_VERSION}`;
 const IMAGES_CACHE = `hsm-images-${CACHE_VERSION}`;

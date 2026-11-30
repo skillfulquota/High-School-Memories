@@ -6,7 +6,7 @@
      - Dynamic drag-and-drop file ingestion & real-time thumbnail previews
      - Client-side canvas image resizing / compression (prevents GAS payload limits)
      - Asynchronous Google Apps Script integration with Google Drive
-     - Resilient error handling, retry state, and submission receipt generation
+     - Safe handling of uncertain requests and server-confirmed receipts
    ========================================================================= */
 
 (function () {
@@ -24,14 +24,15 @@
 
         MAX_FILES: 15,
         MAX_RAW_FILE_SIZE_BYTES: 15 * 1024 * 1024, // 15MB limit per file before compression
+        MAX_FILE_SIZE_BYTES: 15 * 1024 * 1024, // Backend limit per decoded image
+        MAX_TOTAL_PAYLOAD_BYTES: 35 * 1024 * 1024, // Backend limit for decoded image batch
         MAX_IMAGE_DIMENSION: 2400, // Max width/height in px for optimization
         IMAGE_QUALITY: 0.86, // JPEG compression quality factor (0 to 1)
         ALLOWED_MIME_TYPES: [
             'image/jpeg',
             'image/png',
             'image/webp',
-            'image/heic',
-            'image/heif'
+            'image/gif'
         ]
     };
 
@@ -40,8 +41,7 @@
        ========================================================================= */
     const state = {
         files: [], // Array of { id, file, name, size, type, dataUrl, compressedBase64, isCompressing }
-        isSubmitting: false,
-        lastPayload: null
+        isSubmitting: false
     };
 
     // DOM Elements
@@ -73,6 +73,7 @@
     const galleryNameError = document.getElementById('galleryNameError');
     const filesError = document.getElementById('filesError');
     const consentError = document.getElementById('consentError');
+    const errorTitle = document.getElementById('errorTitle');
     const errorMessageText = document.getElementById('errorMessageText');
 
     // Dropzone & Queue
@@ -123,6 +124,58 @@
         const sizes = ['B', 'KB', 'MB', 'GB'];
         const i = Math.floor(Math.log(bytes) / Math.log(k));
         return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i];
+    }
+
+    function getImageMimeType(file) {
+        const mimeType = (file.type || '').toLowerCase().split(';')[0];
+        const extension = file.name.split('.').pop().toLowerCase();
+        const extensionMimeTypes = {
+            jpg: 'image/jpeg',
+            jpeg: 'image/jpeg',
+            png: 'image/png',
+            webp: 'image/webp',
+            gif: 'image/gif'
+        };
+        const heicType = mimeType === 'image/heic' || mimeType === 'image/heif' ||
+            mimeType === 'image/heic-sequence' || mimeType === 'image/heif-sequence';
+        const heicExtension = extension === 'heic' || extension === 'heif';
+
+        if (heicType || heicExtension) {
+            return 'image/heic';
+        }
+
+        if (CONFIG.ALLOWED_MIME_TYPES.includes(mimeType)) {
+            return mimeType;
+        }
+
+        if ((!mimeType || mimeType === 'application/octet-stream') && extensionMimeTypes[extension]) {
+            return extensionMimeTypes[extension];
+        }
+
+        return null;
+    }
+
+    function getBase64ByteLength(base64) {
+        const normalized = base64.replace(/\s/g, '');
+        const padding = normalized.endsWith('==') ? 2 : normalized.endsWith('=') ? 1 : 0;
+        return Math.floor((normalized.length * 3) / 4) - padding;
+    }
+
+    function hasExpectedImageSignature(base64, mimeType) {
+        try {
+            const header = atob(base64.slice(0, 24));
+            const bytes = Array.from(header, char => char.charCodeAt(0));
+            const matches = {
+                'image/jpeg': bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff,
+                'image/png': bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47,
+                'image/gif': bytes[0] === 0x47 && bytes[1] === 0x49 && bytes[2] === 0x46,
+                'image/webp': bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 &&
+                    bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50
+            };
+            return matches[mimeType] === true;
+        } catch {
+            return false;
+        }
     }
 
     function generateSubmissionId() {
@@ -294,9 +347,9 @@
      */
     function handleSelectedFiles(incomingFiles) {
         filesError.textContent = '';
-        let rejectedCount = 0;
         let oversizeCount = 0;
         let duplicateCount = 0;
+        let unsupportedCount = 0;
 
         incomingFiles.forEach(file => {
             // Check quota
@@ -304,10 +357,9 @@
                 return;
             }
 
-            // MIME check
-            const isImage = file.type ? file.type.startsWith('image/') : /\.(jpe?g|png|webp|heic|heif)$/i.test(file.name);
-            if (!isImage) {
-                rejectedCount++;
+            const mimeType = getImageMimeType(file);
+            if (!mimeType) {
+                unsupportedCount++;
                 return;
             }
 
@@ -329,7 +381,8 @@
                 file: file,
                 name: file.name,
                 size: file.size,
-                type: file.type || 'image/jpeg',
+                type: mimeType,
+                requiresConversion: mimeType === 'image/heic',
                 dataUrl: null,
                 compressedBase64: null,
                 isOptimized: false
@@ -351,8 +404,8 @@
         if (state.files.length >= CONFIG.MAX_FILES && incomingFiles.length > (CONFIG.MAX_FILES - state.files.length)) {
             warnings.push(`Batch limit is ${CONFIG.MAX_FILES} photos.`);
         }
-        if (rejectedCount > 0) {
-            warnings.push(`${rejectedCount} non-image file(s) ignored.`);
+        if (unsupportedCount > 0) {
+            warnings.push(`${unsupportedCount} unsupported file(s) ignored. Choose JPEG, PNG, WebP, or GIF. HEIC/HEIF files must be convertible by this browser.`);
         }
         if (oversizeCount > 0) {
             warnings.push(`${oversizeCount} file(s) exceeded the ${formatBytes(CONFIG.MAX_RAW_FILE_SIZE_BYTES)} limit.`);
@@ -467,73 +520,101 @@
        6. CLIENT-SIDE IMAGE OPTIMIZATION (CANVAS)
        ========================================================================= */
     /**
-     * Resizes large camera photos to maximum dimensions and compresses to JPEG
-     * Returns a Promise resolving to { name, type, base64 }
+     * Resizes large camera photos to maximum dimensions and compresses to JPEG.
+     * HEIC/HEIF files must be converted; unsupported originals are never sent.
      */
     function optimizeImage(fileItem) {
-        return new Promise((resolve) => {
-            // If already loaded as dataUrl and not extremely large, optimize via canvas
+        return new Promise((resolve, reject) => {
             const img = new Image();
+            const objectUrl = fileItem.dataUrl ? null : URL.createObjectURL(fileItem.file);
+            const releaseObjectUrl = () => {
+                if (objectUrl) URL.revokeObjectURL(objectUrl);
+            };
+
             img.onload = () => {
-                let width = img.width;
-                let height = img.height;
+                try {
+                    let width = img.width;
+                    let height = img.height;
 
-                // Scale down if exceeds max dimension
-                const maxDim = CONFIG.MAX_IMAGE_DIMENSION;
-                if (width > maxDim || height > maxDim) {
-                    if (width > height) {
-                        height = Math.round((height * maxDim) / width);
-                        width = maxDim;
-                    } else {
-                        width = Math.round((width * maxDim) / height);
-                        height = maxDim;
+                    const maxDim = CONFIG.MAX_IMAGE_DIMENSION;
+                    if (width > maxDim || height > maxDim) {
+                        if (width > height) {
+                            height = Math.round((height * maxDim) / width);
+                            width = maxDim;
+                        } else {
+                            width = Math.round((width * maxDim) / height);
+                            height = maxDim;
+                        }
                     }
+
+                    const canvas = document.createElement('canvas');
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    if (!ctx) throw new Error('This browser could not prepare the selected photograph.');
+
+                    ctx.imageSmoothingEnabled = true;
+                    ctx.imageSmoothingQuality = 'high';
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    const optimizedDataUrl = canvas.toDataURL('image/jpeg', CONFIG.IMAGE_QUALITY);
+                    const match = optimizedDataUrl.match(/^data:image\/jpeg;base64,(.+)$/);
+                    if (!match) throw new Error('This browser could not convert the selected photograph to JPEG.');
+
+                    const base64 = match[1];
+                    const safeName = fileItem.name.replace(/\.[^/.]+$/, '') + '.jpg';
+                    releaseObjectUrl();
+                    resolve({
+                        filename: safeName,
+                        mimeType: 'image/jpeg',
+                        base64,
+                        originalSize: fileItem.size,
+                        optimizedSize: getBase64ByteLength(base64)
+                    });
+                } catch (error) {
+                    releaseObjectUrl();
+                    reject(error);
                 }
-
-                // Render into canvas
-                const canvas = document.createElement('canvas');
-                canvas.width = width;
-                canvas.height = height;
-                const ctx = canvas.getContext('2d');
-
-                // Preserve high quality sampling
-                ctx.imageSmoothingEnabled = true;
-                ctx.imageSmoothingQuality = 'high';
-                ctx.drawImage(img, 0, 0, width, height);
-
-                // Convert to compressed JPEG data URL
-                const optimizedDataUrl = canvas.toDataURL('image/jpeg', CONFIG.IMAGE_QUALITY);
-                const base64Data = optimizedDataUrl.split(',')[1];
-
-                // Change extension to .jpg if compressed
-                const safeName = fileItem.name.replace(/\.[^/.]+$/, "") + ".jpg";
-
-                resolve({
-                    filename: safeName,
-                    mimeType: 'image/jpeg',
-                    base64: base64Data,
-                    originalSize: fileItem.size,
-                    optimizedSize: Math.round((base64Data.length * 3) / 4)
-                });
             };
 
             img.onerror = () => {
-                // If canvas fails (e.g. rare raw/HEIC without browser decoding), fallback to raw FileReader base64
+                releaseObjectUrl();
+                if (fileItem.requiresConversion) {
+                    reject(new Error(`Could not convert "${fileItem.name}" from HEIC/HEIF. Convert it to JPEG, PNG, WebP, or GIF before uploading.`));
+                    return;
+                }
+
+                if (!CONFIG.ALLOWED_MIME_TYPES.includes(fileItem.type)) {
+                    reject(new Error(`Could not convert "${fileItem.name}" to a supported image format.`));
+                    return;
+                }
+
                 const fallbackReader = new FileReader();
                 fallbackReader.onload = () => {
-                    const fallbackData = fallbackReader.result.split(',')[1];
+                    const result = String(fallbackReader.result || '');
+                    const match = result.match(/^data:[^;,]+;base64,(.+)$/);
+                    if (!match) {
+                        reject(new Error(`Could not read "${fileItem.name}" as a supported image.`));
+                        return;
+                    }
+                    const fallbackData = match[1];
+                    if (!hasExpectedImageSignature(fallbackData, fileItem.type)) {
+                        reject(new Error(`"${fileItem.name}" is not a valid ${fileItem.type.replace('image/', '').toUpperCase()} image and could not be converted.`));
+                        return;
+                    }
                     resolve({
                         filename: fileItem.name,
                         mimeType: fileItem.type || 'image/jpeg',
                         base64: fallbackData,
                         originalSize: fileItem.size,
-                        optimizedSize: fileItem.size
+                        optimizedSize: getBase64ByteLength(fallbackData)
                     });
                 };
+                fallbackReader.onerror = () => reject(new Error(`Could not read "${fileItem.name}". Please select it again.`));
                 fallbackReader.readAsDataURL(fileItem.file);
             };
 
-            img.src = fileItem.dataUrl || URL.createObjectURL(fileItem.file);
+            img.src = fileItem.dataUrl || objectUrl;
         });
     }
 
@@ -644,6 +725,7 @@
         progressCard.style.display = viewName === 'progress' ? 'flex' : 'none';
         successCard.style.display = viewName === 'success' ? 'flex' : 'none';
         errorCard.style.display = viewName === 'error' ? 'flex' : 'none';
+        retrySubmitBtn.style.display = viewName === 'error' ? 'none' : '';
 
         // Scroll to container top smoothly
         const portal = document.getElementById('submission-portal');
@@ -676,15 +758,22 @@
      */
     async function executeSubmission() {
         state.isSubmitting = true;
-        showView('progress');
-
-        const submissionId = generateSubmissionId();
-        const submissionDate = new Date().toLocaleString('en-US', {
-            dateStyle: 'medium',
-            timeStyle: 'short'
-        });
+        let requestStarted = false;
+        let serverErrorMessage = null;
 
         try {
+            const scriptUrl = CONFIG.APPS_SCRIPT_URL.trim();
+            if (!scriptUrl || /placeholder|replace_with/i.test(scriptUrl)) {
+                throw new Error('The photo upload service is not configured yet. Please contact the site administrator; your photographs have not been submitted.');
+            }
+
+            showView('progress');
+            const submissionId = generateSubmissionId();
+            const submissionDate = new Date().toLocaleString('en-US', {
+                dateStyle: 'medium',
+                timeStyle: 'short'
+            });
+
             // Stage 1: Validation
             setProgress(15, 'Validating submission payload & permissions...', 'stageValidating');
             await new Promise(r => setTimeout(r, 400));
@@ -698,18 +787,27 @@
                 const pct = Math.round(30 + ((i + 1) / state.files.length) * 35);
                 setProgress(pct, `Optimizing photo ${i + 1} of ${state.files.length} (${item.name})...`, 'stageCompressing');
                 const optimized = await optimizeImage(item);
+                if (!CONFIG.ALLOWED_MIME_TYPES.includes(optimized.mimeType)) {
+                    throw new Error(`"${item.name}" could not be converted to a format accepted by the archive.`);
+                }
+                if (optimized.optimizedSize > CONFIG.MAX_FILE_SIZE_BYTES) {
+                    throw new Error(`"${item.name}" is ${formatBytes(optimized.optimizedSize)} after optimization, exceeding the ${formatBytes(CONFIG.MAX_FILE_SIZE_BYTES)} per-photo limit.`);
+                }
                 processedImages.push(optimized);
+            }
+
+            const totalPayloadBytes = processedImages.reduce((sum, image) => sum + image.optimizedSize, 0);
+            if (totalPayloadBytes > CONFIG.MAX_TOTAL_PAYLOAD_BYTES) {
+                throw new Error(`The optimized photographs total ${formatBytes(totalPayloadBytes)}, exceeding the ${formatBytes(CONFIG.MAX_TOTAL_PAYLOAD_BYTES)} batch limit. Select fewer or smaller photographs.`);
             }
 
             // Stage 3: Transferring to Google Drive
             setProgress(70, 'Connecting to Google Drive archival repository...', 'stageUploading');
 
             const payload = {
-                action: 'submitPhotos',
-                submissionId: submissionId,
+                submissionId,
                 website_hp: websiteHp ? websiteHp.value.trim() : '',
                 consent: termsConsent.checked,
-                timestamp: new Date().toISOString(),
                 contributor: {
                     fullName: fullNameInput.value.trim(),
                     email: emailInput.value.trim(),
@@ -720,35 +818,12 @@
                     name: galleryNameInput.value.trim(),
                     storyNotes: storyNotesInput ? storyNotesInput.value.trim() : ''
                 },
-                photographs: processedImages
+                photographs: processedImages.map(({ filename, mimeType, base64 }) => ({
+                    filename,
+                    mimeType,
+                    base64
+                }))
             };
-
-            state.lastPayload = payload;
-
-            // Check if user has deployed Google Apps Script or still has placeholder
-            const isPlaceholderUrl = CONFIG.APPS_SCRIPT_URL.includes('REPLACE_WITH_YOUR_DEPLOYED_WEB_APP_URL') ||
-                                     CONFIG.APPS_SCRIPT_URL.includes('PLACEHOLDER');
-
-            if (isPlaceholderUrl) {
-                console.info('[High School Memories] Development notice: Google Apps Script Web App URL is in placeholder state. Simulating cloud delivery.');
-                // Simulate realistic cloud archiving latency
-                setProgress(85, 'Transferring optimized photographs to Google Drive...', 'stageUploading');
-                await new Promise(r => setTimeout(r, 1200));
-
-                setProgress(95, 'Logging submission receipt into archive registry...', 'stageFinalizing');
-                await new Promise(r => setTimeout(r, 800));
-
-                // Complete Simulated Success
-                completeSuccess({
-                    success: true,
-                    submissionId: submissionId,
-                    filesReceived: processedImages.length,
-                    galleryName: payload.gallery.name,
-                    timestamp: submissionDate,
-                    isSimulation: true
-                });
-                return;
-            }
 
             // Real Google Apps Script Web App Request
             setProgress(80, 'Transferring photographs to Google Drive...', 'stageUploading');
@@ -759,7 +834,8 @@
              * which Google Apps Script does not natively respond to.
              * GAS parses e.postData.contents as standard JSON string.
              */
-            const response = await fetch(CONFIG.APPS_SCRIPT_URL, {
+            requestStarted = true;
+            const response = await fetch(scriptUrl, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'text/plain;charset=utf-8'
@@ -767,24 +843,51 @@
                 body: JSON.stringify(payload)
             });
 
-            setProgress(95, 'Finalizing Google Drive folder structure & logs...', 'stageFinalizing');
+            if (response.type === 'opaque' || response.type === 'opaqueredirect') {
+                throw new Error('The upload server returned an unreadable response, so the submission could not be confirmed.');
+            }
 
             let result;
             try {
                 result = await response.json();
-            } catch (jsonErr) {
+            } catch {
                 throw new Error('Unable to parse server response. If you are signed into multiple Google accounts, please try from an incognito window or ensure third-party cookies are enabled.');
             }
 
-            if (!result || !result.success) {
-                throw new Error((result && result.error) ? result.error : 'Submission could not be completed by the server.');
+            if (result && result.success === false && typeof result.error === 'string') {
+                serverErrorMessage = result.error.trim() || 'The server rejected or failed the submission.';
+                throw new Error(serverErrorMessage);
             }
 
+            if (!response.ok) {
+                throw new Error(`The upload service returned HTTP ${response.status} without a confirmed submission result.`);
+            }
+
+            if (result &&
+                result.success === true &&
+                result.submissionId === submissionId &&
+                result.message === 'Submission already processed (duplicate suppressed).') {
+                errorTitle.textContent = 'Submission Already Processed';
+                errorMessageText.textContent = 'The server confirms this submission ID was already processed. No new upload was created for this duplicate request.';
+                showView('error');
+                return;
+            }
+
+            if (!result || result.success !== true) {
+                throw new Error('Submission could not be confirmed by the server.');
+            }
+
+            if (result.submissionId !== submissionId ||
+                result.filesSaved !== processedImages.length ||
+                result.gallery !== payload.gallery.name) {
+                throw new Error('The server response did not confirm the expected submission details. Contact the site administrator before submitting again.');
+            }
+
+            setProgress(95, 'Finalizing Google Drive folder structure & logs...', 'stageFinalizing');
             completeSuccess({
-                success: true,
-                submissionId: result.submissionId || submissionId,
-                filesReceived: result.filesSaved || processedImages.length,
-                galleryName: payload.gallery.name,
+                submissionId: result.submissionId,
+                filesReceived: result.filesSaved,
+                galleryName: result.gallery,
                 timestamp: submissionDate
             });
 
@@ -793,11 +896,23 @@
             let displayError = err.message || 'Network error occurred while communicating with Google Drive.';
 
             // Friendly diagnostic for Google multi-account redirect or network blockage
-            if (err.name === 'TypeError' && (err.message.includes('fetch') || err.message.includes('NetworkError') || err.message.includes('network'))) {
-                displayError = 'A network or cross-origin error occurred while connecting to Google Drive. If you are logged into multiple Google accounts in this browser, please try submitting in an incognito/private window.';
+            const isNetworkError = err.name === 'TypeError' &&
+                (err.message.includes('fetch') || err.message.includes('NetworkError') || err.message.includes('network'));
+
+            if (serverErrorMessage !== null) {
+                errorTitle.textContent = 'Server Reported a Submission Failure';
+                errorMessageText.textContent = `The server reported: ${serverErrorMessage} A partial Drive write may still have occurred. Do not retry until you confirm whether any files were saved.`;
+            } else if (requestStarted) {
+                errorTitle.textContent = 'Submission Outcome Unknown';
+                const reason = isNetworkError
+                    ? 'A network or cross-origin error prevented the response from being read. If you are logged into multiple Google accounts, try an incognito/private window.'
+                    : displayError;
+                errorMessageText.textContent = `${reason} The request outcome is unknown; it may have reached the server. Do not retry until you confirm whether it was received.`;
+            } else {
+                errorTitle.textContent = 'Submission Could Not Be Completed';
+                errorMessageText.textContent = displayError;
             }
 
-            errorMessageText.textContent = displayError;
             showView('error');
         } finally {
             state.isSubmitting = false;
@@ -843,10 +958,6 @@
 
     returnToFormBtn.addEventListener('click', () => {
         showView('form');
-    });
-
-    retrySubmitBtn.addEventListener('click', () => {
-        executeSubmission();
     });
 
     /* =========================================================================
