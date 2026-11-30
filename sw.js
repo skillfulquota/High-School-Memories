@@ -1,10 +1,10 @@
 /* =========================================================================
    High School Memories - Production Progressive Web App Service Worker
-   Version: 1.0.0
-   Scope: Configured to support root domain and GitHub Pages subdirectory.
+   Version: 2.0.0 (Cloudflare Pages Root Migration)
+   Scope: Configured to support root domain (/) and subdirectory deployments.
    ========================================================================= */
 
-const CACHE_VERSION = 'hsm-v1.0.0';
+const CACHE_VERSION = 'hsm-v2.0.0';
 const STATIC_CACHE = `hsm-static-${CACHE_VERSION}`;
 const PAGES_CACHE = `hsm-pages-${CACHE_VERSION}`;
 const IMAGES_CACHE = `hsm-images-${CACHE_VERSION}`;
@@ -22,10 +22,13 @@ const PRECACHE_ASSETS = [
   'index.html',
   'jbnsts-gall.html',
   'privacy.html',
+  'upload.html',
   'offline.html',
   'style.css',
   'jbnsts-gall.css',
   'privacy.css',
+  'upload.css',
+  'upload.js',
   'pwa.css',
   'pwa.js',
   'site.webmanifest',
@@ -175,6 +178,14 @@ async function handleNavigationRequest(request) {
   const fallbackMatch = await caches.match(fallbackKey, { ignoreSearch: true });
   if (fallbackMatch) {
     return fallbackMatch;
+  }
+
+  // Specifically handle root domain (/) navigation on Cloudflare Pages
+  if (url.pathname === '/' || url.pathname.endsWith('/index.html')) {
+    const rootMatch = (await caches.match('./', { ignoreSearch: true })) || (await caches.match('index.html', { ignoreSearch: true }));
+    if (rootMatch) {
+      return rootMatch;
+    }
   }
 
   // Uncached page requested while offline -> return offline.html

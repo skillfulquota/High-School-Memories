@@ -4,12 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <title>High School Memories</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
 
     <meta name="description" content="Explore our high school memories, photographs and experiences.">
     <meta name="application-name" content="High School Memories">
     <meta property="og:site_name" content="High School Memories">
     <meta property="og:title" content="High School Memories">
-    <meta property="og:url" content="https://skillfulquota.github.io/High-School-Memories/">
+    <!-- Replace https://YOUR-PAGES-PROJECT.pages.dev/ with your assigned Cloudflare Pages URL or custom domain once known -->
+    <meta property="og:url" content="https://YOUR-PAGES-PROJECT.pages.dev/">
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -20,14 +22,14 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Memories">
-    <link rel="canonical" href="https://skillfulquota.github.io/High-School-Memories/">
+    <link rel="canonical" href="https://YOUR-PAGES-PROJECT.pages.dev/">
     <script type="application/ld+json">
     {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "High School Memories",
     "alternateName": "High School Memories",
-    "url": "https://skillfulquota.github.io/High-School-Memories/"
+    "url": "https://YOUR-PAGES-PROJECT.pages.dev/"
     }
     </script>
     <link rel="icon" type="image/ico" href="favicon/favicon.ico">
@@ -63,12 +65,14 @@
                     <a href="#">Home</a>
                     <a href="#description">About</a>
                     <a href="#galleries">Galleries</a>
+                    <a href="upload.html">Upload Photos</a>
                     <a href="#footer">Credits</a>
                     <a href="privacy.html">Privacy & Complaints</a>
                     <a href="https://github.com/skillfulquota/High-School-Memories" target="_blank"
                         rel="noopener noreferrer">GitHub ↗</a>
                     <div class="pwa-install-item" id="pwaInstallItem" style="display: none;">
-                        <button id="pwaInstallBtn" class="pwa-install-btn" type="button" aria-label="Install High School Memories App">
+                        <button id="pwaInstallBtn" class="pwa-install-btn" type="button"
+                            aria-label="Install High School Memories App">
                             <svg viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                                 <polyline points="7 10 12 15 17 10"></polyline>
@@ -124,16 +128,14 @@
 
 
             <!-- Search -->
-            <div class="search-wrapper">
-
+            <div class="search-wrapper" id="searchWrapper">
                 <input type="search" id="searchInput" placeholder="Search memories..." aria-label="Search galleries"
                     oninput="searchGallery()">
-
             </div>
 
 
             <!-- Gallery cards -->
-            <div class="gallery-grid">
+            <!-- <div class="gallery-grid">
 
                 <article class="gallery-card">
 
@@ -158,9 +160,208 @@
 
                     </div>
 
-                </article>
+                </article> -->
 
-                <!-- Duplicate this article for more galleries -->
+            <!-- Duplicate this article for more galleries -->
+            <!-- <div class="gallery">
+                <article class="new-grid">
+                    <p>SCIENCE & LEARNING</p>
+                    <h3>JBNSTS Science Seminar</h3>
+                    <div class="card-items">
+
+                        <div class="gallery-collage">
+                            <img src="jbnsts/20250401_125228-COLLAGE.jpg"
+                                alt="Memories from the JBNSTS science seminar">
+                            <img src="jbnsts/IMG-20250320-WA0008.jpg" alt="Memories from the JBNSTS science seminar">
+                            <img src="jbnsts/IMG-20241027-WA0068.jpg" alt="Memories from the JBNSTS science seminar">
+                            <img src="jbnsts/IMG-20250318-WA0002.jpg" alt="Memories from the JBNSTS science seminar">
+                        </div>
+                    </div>
+
+                    <a href="jbnsts-gall.html" class="gallery-link">
+                        Explore Gallery <span>→</span>
+                    </a>
+
+                </article>
+            </div>
+            </div> -->
+
+            <div class="gallery-container">
+
+                <div class="gallery">
+                    <article class="new-grid">
+                        <p>SCIENCE & LEARNING</p>
+                        <h3>JBNSTS Science Seminar</h3>
+
+                        <div class="card-items">
+                            <div class="gallery-collage">
+                                <!-- Your four images -->
+                                <img src="jbnsts/20250401_125228-COLLAGE.jpg"
+                                    alt="Memories from the JBNSTS science seminar">
+                                <img src="jbnsts/IMG-20250320-WA0008.jpg"
+                                    alt="Memories from the JBNSTS science seminar">
+                                <img src="jbnsts/IMG-20241027-WA0068.jpg"
+                                    alt="Memories from the JBNSTS science seminar">
+                                <img src="jbnsts/IMG-20250318-WA0002.jpg"
+                                    alt="Memories from the JBNSTS science seminar">
+                            </div>
+                        </div>
+
+                        <a href="jbnsts-gall.html" class="gallery-link">
+                            Explore Gallery <span>→</span>
+                        </a>
+                    </article>
+                </div>
+
+                <div class="gallery">
+                    <article class="new-grid">
+                        <p>FRIENDSHIP & NOSTALGIA</p>
+                        <h3>Forgotten Memories</h3>
+
+                        <div class="card-items">
+                            <div class="gallery-collage">
+                                <!-- Your four images -->
+                                <img src="forgotten memories/20241212_123040.jpg"
+                                    alt="Memories from the forgotten memories gallery 1">
+                                <img src="forgotten memories/20250301_140516.jpg"
+                                    alt="Memories from the forgotten memories gallery 2">
+                                <img src="forgotten memories/20240814_133815.jpg"
+                                    alt="Memories from the forgotten memories gallery 3">
+                                <img src="forgotten memories/20240409_141205.jpg"
+                                    alt="Memories from the forgotten memories gallery 4">
+                            </div>
+                        </div>
+
+                        <a href="forgotten-memories-gall.html" class="gallery-link">
+                            Explore Gallery <span>→</span>
+                        </a>
+                    </article>
+                </div>
+
+
+                <div class="gallery">
+                    <article class="new-grid">
+                        <p>GRATITUDE & CELEBRATION</p>
+                        <h3>Teachers' Day Celebration</h3>
+
+                        <div class="card-items">
+                            <div class="gallery-collage">
+                                <!-- Your four images -->
+                                <img src="Teachers Day/PHOTO-2026-11-30-06-34-13.jpg"
+                                    alt="Memories from the Teachers' Day gallery 1">
+                                <img src="Teachers Day/PHOTO-2026-11-30-06-34-19 2.jpg"
+                                    alt="Memories from the Teachers' Day gallery 2">
+                                <img src="Teachers Day/PHOTO-2026-11-30-06-34-39 3.jpg"
+                                    alt="Memories from the Teachers' Day gallery 3">
+                                <img src="Teachers Day/PHOTO-2026-11-30-06-34-44.jpg"
+                                    alt="Memories from the Teachers' Day gallery 4">
+                            </div>
+                        </div>
+                        <a href="Teachers-day-gall.html" class="gallery-link">
+                            Explore Gallery <span>→</span>
+                        </a>
+                    </article>
+                </div>
+
+                <div class="gallery">
+                    <article class="new-grid">
+                        <p>MILESTONES & CAMARADERIE</p>
+                        <h3>Examination Day in Raidighi</h3>
+
+                        <div class="card-items">
+                            <div class="gallery-collage">
+                                <!-- Your four images -->
+                                <img src="Exam Together/PHOTO-2026-11-30-06-30-42 2.jpg"
+                                    alt="Memories from the Raidighi Exam gallery 1">
+                                <img src="Exam Together/PHOTO-2026-11-30-06-30-43.jpg"
+                                    alt="Memories from the Raidighi Exam gallery 2">
+                                <img src="Exam Together/PHOTO-2026-11-30-06-30-45 2.jpg"
+                                    alt="Memories from the Raidighi Exam gallery 3">
+                                <img src="Exam Together/PHOTO-2026-11-30-06-30-53 2.jpg"
+                                    alt="Memories from the Raidighi Exam gallery 4">
+                            </div>
+                        </div>
+                        <a href="examday-gall.html" class="gallery-link">
+                            Explore Gallery <span>→</span>
+                        </a>
+                    </article>
+                </div>
+
+
+
+
+                <div class="gallery">
+                    <article class="new-grid">
+                        <p>STORIES & EXPLORATION</p>
+                        <h3>Kolkata Book Fair</h3>
+
+                        <div class="card-items">
+                            <div class="gallery-collage">
+                                <!-- Your four images -->
+                                <img src="kolkata book fare/20260126_134817.jpg"
+                                    alt="Memories from the Kolkata Book Fair gallery 1">
+                                <img src="kolkata book fare/20260126_173537.jpg"
+                                    alt="Memories from the Kolkata Book Fair gallery 2">
+                                <img src="kolkata book fare/20260126_205612.jpg"
+                                    alt="Memories from the Kolkata Book Fair gallery 3">
+                                <img src="kolkata book fare/20260126_190208.jpg"
+                                    alt="Memories from the Kolkata Book Fair gallery 4">
+                            </div>
+                        </div>
+                        <a href="bookfair-gall.html" class="gallery-link">
+                            Explore Gallery <span>→</span>
+                        </a>
+                    </article>
+                </div>
+
+                <div class="gallery">
+                    <article class="new-grid">
+                        <p>SPIRIT & COMPETITION</p>
+                        <h3>Competition at Jadavpur Vidyapith</h3>
+
+                        <div class="card-items">
+                            <div class="gallery-collage">
+                                <!-- Your four images -->
+                                <img src="jadavpur/20250621_115049.jpg"
+                                    alt="Memories from the Jadavpur Vidyapith gallery 1">
+                                <img src="jadavpur/20250621_150007.jpg"
+                                    alt="Memories from the Jadavpur Vidyapith gallery 2">
+                                <img src="jadavpur/20250621_150104.jpg"
+                                    alt="Memories from the Jadavpur Vidyapith gallery 3">
+                                <img src="jadavpur/20250621_173953.jpg"
+                                    alt="Memories from the Jadavpur Vidyapith gallery 4">
+                            </div>
+                        </div>
+                        <a href="jadavpur-gall.html" class="gallery-link">
+                            Explore Gallery <span>→</span>
+                        </a>
+                    </article>
+                </div>
+
+                <div class="gallery">
+                    <article class="new-grid">
+                        <p>LESSONS & REFLECTION </p>
+                        <h3>An Unforgettable School Awareness Session </h3>
+
+                        <div class="card-items">
+                            <div class="gallery-collage">
+                                <!-- Your four images -->
+                                <img src="judge comes/20231007_164429.jpg"
+                                    alt="Memories from the awareness seminar gallery 1">
+                                <img src="judge comes/20231007_164505.jpg"
+                                    alt="Memories from the awareness seminar gallery 2">
+                                <img src="judge comes/20231007_1644291.jpg"
+                                    alt="Memories from the awareness seminar gallery 3">
+                                <img src="judge comes/20240814_131302.jpg"
+                                    alt="Memories from the awareness seminar gallery 4">
+                            </div>
+                        </div>
+                        <a href="judge-gall.html" class="gallery-link">
+                            Explore Gallery <span>→</span>
+                        </a>
+                    </article>
+                </div>
+
 
             </div>
 
@@ -205,51 +406,92 @@
             © 2026 | Project High School Memories
         </div>
 
+
+
     </footer>
+
+    <div class="status-bar">
+
+        <a href="index.html" aria-label="Home">
+            <i data-lucide="house"></i>
+        </a>
+
+        <a href="index.html#searchWrapper" aria-label="Search">
+            <i data-lucide="search"></i>
+        </a>
+
+        <button id="shareButton" aria-label="Share">
+            <i data-lucide="share-2"></i>
+        </button>
+
+        <a aria-label="Upload" href="upload.html">
+            <i data-lucide="plus"></i>
+        </a>
+
+    </div>
+    <script>
+        const shareButton = document.getElementById("shareButton");
+
+        shareButton.addEventListener("click", async () => {
+            const shareData = {
+                title: "High School Memories",
+                text: "Explore our school memories, photographs and experiences!",
+                url: window.location.href.split('#')[0]
+            };
+
+            try {
+                if (navigator.share) {
+                    await navigator.share(shareData);
+                } else {
+                    await navigator.clipboard.writeText(shareData.url);
+                    alert("Website link copied!");
+                }
+            } catch (error) {
+                if (error.name !== "AbortError") {
+                    console.error("Sharing failed:", error);
+                }
+            }
+        });
+    </script>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
 
 
     <!-- Search functionality -->
     <script>
 
-        function searchGallery() {
 
+        function searchGallery() {
             const input = document
                 .getElementById("searchInput")
-                .value.toLowerCase();
+                .value
+                .trim()
+                .toLowerCase();
 
-            const cards = document.querySelectorAll(".gallery-card");
+            const galleries = document.querySelectorAll(".gallery");
+            const noResults = document.getElementById("noResults");
 
             let visibleCount = 0;
 
-            cards.forEach(card => {
+            galleries.forEach(gallery => {
+                const searchableText = gallery.textContent.toLowerCase();
 
-                const title = card
-                    .querySelector("h3")
-                    .textContent.toLowerCase();
+                const matches = searchableText.includes(input);
 
-                const description = card
-                    .querySelector(".card-description")
-                    .textContent.toLowerCase();
+                gallery.style.display = matches ? "" : "none";
 
-                const category = card
-                    .querySelector(".card-category")
-                    .textContent.toLowerCase();
-
-                const match =
-                    title.includes(input) ||
-                    description.includes(input) ||
-                    category.includes(input);
-
-                card.style.display = match ? "" : "none";
-
-                if (match) visibleCount++;
-
+                if (matches) {
+                    visibleCount++;
+                }
             });
 
-            document.getElementById("noResults").style.display =
+            noResults.style.display =
                 visibleCount === 0 ? "block" : "none";
-
         }
+
 
     </script>
     <script src="pwa.js" defer></script>

@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <title>Examination Day in Raidighi - Memories | High School Memories</title>
+
+    <meta name="description"
+        content="Explore our memories from the school days, nostalgia learning and friendship.">
+    <!-- Replace https://YOUR-PAGES-PROJECT.pages.dev/ with your assigned Cloudflare Pages URL or custom domain once known -->
+    <link rel="canonical" href="https://YOUR-PAGES-PROJECT.pages.dev/examday-gall.html">
+
+    <meta name="theme-color" content="#171717">
+
+    <link rel="stylesheet" href="gallery.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <nav class="navcontainer">
+
+            <a href="index.html" class="brand">
+                <img src="High School Memories Emblem.png" alt="High School Memories logo">
+                <span>High School Memories</span>
+            </a>
+
+            <details class="dropdown">
+                <summary>
+                    <span>Explore</span>
+                    <span class="arrow" aria-hidden="true">▼</span>
+                </summary>
+
+                <div class="dropdwncontents">
+                    <a href="index.html">Home</a>
+                    <a href="#description">Description</a>
+                    <a href="#masonry">Gallery</a>
+                    <a href="upload.html">Upload Photos</a>
+                    <a href="#footer">Credits</a>
+                    <a href="privacy.html">Privacy &amp; Complaints</a>
+                    <a href="https://github.com/skillfulquota/High-School-Memories" target="_blank"
+                        rel="noopener noreferrer">GitHub ↗</a>
+                </div>
+            </details>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Hero banner -->
+        <section class="banner" id="description">
+
+            <img class="art" src="Exam Together/PHOTO-2026-11-30-06-30-39.jpg" alt="Memory cover image" fetchpriority="high">
+
+            <div class="banner-content">
+
+                <img class="cover" src="Exam Together/PHOTO-2026-11-30-06-30-45 2.jpg" alt="Memory Image"
+                    fetchpriority="high">
+
+                <div class="info">
+
+                    <p class="banner-eyebrow">MILESTONES &amp; CAMARADERIE  </p>
+
+                    <h1>Examination Day in Raidighi </h1>
+
+                    <p class="source">
+                      Turning an exam trip into an unforgettable journey with friends. 
+                    </p>
+
+                    <p class="desc">
+                       A collection of moments from our examination visit to Raidighi. From early morning travel nerves and last-minute revisions to unwinding together once the papers were done, these frames capture the shared spirit that made the day memorable.
+                    </p>
+
+                    <div class="banner-meta">
+                        <span>2026</span>
+                        <span class="meta-dot"></span>
+                        <span>High School Memories</span>
+                    </div>
+
+                    <ul class="tags">
+                        <li>Milestones</li>
+                        <li>Examination</li>
+                        <li>Memories</li>
+                    </ul>
+
+                    <a href="#masonry" class="btn">
+                        Explore Memories
+                        <span class="btn-arrow" aria-hidden="true">↗</span>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery -->
+        <section class="gallery-section" id="gallery-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">THE COLLECTION</p>
+                    <h2>Our Gallery</h2>
+                </div>
+
+                <p class="section-sub">Every picture has a story.</p>
+            </div>
+
+            <div class="masonry" id="masonry"></div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+
+        <div class="footer-content">
+
+            <h3>High School Memories.</h3>
+
+            <p>Designed &amp; Developed by Sk Sakib</p>
+
+            <p>Made with HTML, CSS, and a little bit of creativity.</p>
+
+            <p class="footer-note">
+                A little website made for preserving valuable memories
+                forever within the abyss of the World Wide Web.
+                Contact me at
+                <span class="email">
+                    <a href="mailto:s87560921@gmail.com">s87560921@gmail.com</a>
+                </span>
+                for any queries or suggestions.
+            </p>
+
+            <a href="https://github.com/skillfulquota/High-School-Memories" target="_blank" rel="noopener noreferrer"
+                class="github-link">
+                Visit my GitHub ↗
+            </a>
+
+            <p class="download-note">
+                To save an image, right-click it and select "Save Image As..."
+            </p>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 | Project High School Memories
+        </div>
+
+        <div class="status-bar">
+
+            <a href="index.html" aria-label="Home">
+                <i data-lucide="house"></i>
+            </a>
+
+            <a href="index.html#searchWrapper" aria-label="Search">
+                <i data-lucide="search"></i>
+            </a>
+
+            <button id="shareButton" aria-label="Share">
+                <i data-lucide="share-2"></i>
+            </button>
+
+            <a aria-label="Upload" href="upload.html">
+                <i data-lucide="plus"></i>
+            </a>
+
+        </div>
+        <script>
+            const shareButton = document.getElementById("shareButton");
+
+            shareButton.addEventListener("click", async () => {
+                const shareData = {
+                    title: "Exam Day Memories | High School Memories",
+                    text: "Hey! Visit our Exam Day Gallery and explore some wonderful memories and photographs!",
+                    url: window.location.href
+                };
+
+                try {
+                    if (navigator.share) {
+                        await navigator.share(shareData);
+                    } else {
+                        await navigator.clipboard.writeText(
+                            `${shareData.text}\n${shareData.url}`
+                        );
+                        alert("Gallery link copied!");
+                    }
+                } catch (error) {
+                    if (error.name !== "AbortError") {
+                        console.error("Sharing failed:", error);
+                    }
+                }
+            });
+        </script>
+
+        <script>
+            lucide.createIcons();
+        </script>
+
+
+    </footer>
+
+    <!-- Gallery images -->
+    <script>
+        const images = ['PHOTO-2026-11-30-06-30-47 2.jpg', 'PHOTO-2026-11-30-06-30-38.jpg', 'PHOTO-2026-11-30-06-30-45 2.jpg', 'PHOTO-2026-11-30-06-30-39.jpg', 'PHOTO-2026-11-30-06-30-41 3.jpg', 'PHOTO-2026-11-30-06-30-41 2.jpg', 'PHOTO-2026-11-30-06-30-44 2.jpg', 'PHOTO-2026-11-30-06-30-42 2.jpg', 'PHOTO-2026-11-30-06-30-42 3.jpg', 'PHOTO-2026-11-30-06-30-49.jpg', 'PHOTO-2026-11-30-06-30-48.jpg', 'PHOTO-2026-11-30-06-30-45.jpg', 'PHOTO-2026-11-30-06-30-51.jpg', 'PHOTO-2026-11-30-06-30-50.jpg', 'PHOTO-2026-11-30-06-30-44.jpg', 'PHOTO-2026-11-30-06-30-52.jpg', 'PHOTO-2026-11-30-06-30-46.jpg', 'PHOTO-2026-11-30-06-30-47.jpg', 'PHOTO-2026-11-30-06-30-53.jpg', 'PHOTO-2026-11-30-06-30-43.jpg', 'PHOTO-2026-11-30-06-30-53 2.jpg', 'PHOTO-2026-11-30-06-30-42.jpg', 'PHOTO-2026-11-30-06-30-51 2.jpg', 'PHOTO-2026-11-30-06-30-51 3.jpg', 'PHOTO-2026-11-30-06-30-41.jpg', 'PHOTO-2026-11-30-06-30-48 2.jpg', 'PHOTO-2026-11-30-06-30-50 2.jpg', 'PHOTO-2026-11-30-06-30-49 2.jpg', 'PHOTO-2026-11-30-06-30-50 3.jpg', 'PHOTO-2026-11-30-06-30-52 2.jpg'];
+
+        const masonry = document.getElementById("masonry");
+        const fragment = document.createDocumentFragment();
+
+        images.forEach((filename, index) => {
+            const item = document.createElement("div");
+            item.className = "item";
+
+            const img = document.createElement("img");
+            img.src = `Exam Together/${encodeURIComponent(filename)}`;
+            img.alt = `Raidigi Exam ${index + 1}`;
+            img.loading = "lazy";
+            img.decoding = "async";
+
+            item.appendChild(img);
+            fragment.appendChild(item);
+        });
+
+        masonry.appendChild(fragment);
+    </script>
+    <script>
+        const navbar = document.querySelector(".navbar");
+
+        window.addEventListener("scroll", () => {
+            navbar.classList.toggle("scrolled", window.scrollY > 100);
+        }, { passive: true });
+    </script>
+
+</body>
+
+</html>

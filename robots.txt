@@ -1,0 +1,9 @@
+# High School Memories — Robots Policy
+# Target Deployment: Cloudflare Pages
+
+User-agent: *
+Allow: /
+Disallow: /temp/
+
+# Update this URL with your assigned Cloudflare Pages domain or custom domain once live
+Sitemap: https://YOUR-PAGES-PROJECT.pages.dev/sitemap.xml

@@ -4,141 +4,289 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JBNSTS - Memories</title>
-    <link rel="stylesheet" href="jbnsts-gall.css">
-    <link rel="stylesheet" href="pwa.css">
-    <meta name="theme-color" content="#071B2D">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Memories">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <title>JBNSTS - Memories | High School Memories</title>
+
     <meta name="description"
-        content="Hey there! Explore the gellery of our High School Memories. Let's make them unforgettable together.">
-    <link rel="icon" type="image/ico" href="favicon/favicon.ico">
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
+        content="Explore our memories from the JBNSTS science seminar — moments of science, learning and friendship.">
+    <!-- Replace https://YOUR-PAGES-PROJECT.pages.dev/ with your assigned Cloudflare Pages URL or custom domain once known -->
+    <link rel="canonical" href="https://YOUR-PAGES-PROJECT.pages.dev/jbnsts-gall.html">
 
-    <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+    <meta name="theme-color" content="#171717">
 
-    <link rel="manifest" href="site.webmanifest">
+    <link rel="stylesheet" href="gallery.css">
 </head>
 
 <body>
-    <!--navbar section-->
+
+    <!-- Navigation -->
     <header class="navbar">
         <nav class="navcontainer">
+
             <a href="index.html" class="brand">
-                <img src="High School Memories Emblem.png" alt="sitelogo">
+                <img src="High School Memories Emblem.png" alt="High School Memories logo">
                 <span>High School Memories</span>
             </a>
+
             <details class="dropdown">
                 <summary>
-
-                    <span>Explore </span>
-                    <span class="arrow"> ▼</span>
+                    <span>Explore</span>
+                    <span class="arrow" aria-hidden="true">▼</span>
                 </summary>
+
                 <div class="dropdwncontents">
                     <a href="index.html">Home</a>
                     <a href="#description">Description</a>
-                    <a href="index.html#galleries">Galleries</a>
+                    <a href="#masonry">Gallery</a>
+                    <a href="upload.html">Upload Photos</a>
                     <a href="#footer">Credits</a>
-                    <a href="privacy.html">Privacy & Complaints</a>
-                    <a href="https://github.com/skillfulquota/High-School-Memories" target="_blank">Github ➹</a>
-                    <div class="pwa-install-item" id="pwaInstallItem" style="display: none;">
-                        <button id="pwaInstallBtn" class="pwa-install-btn" type="button" aria-label="Install High School Memories App">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                                <polyline points="7 10 12 15 17 10"></polyline>
-                                <line x1="12" y1="15" x2="12" y2="3"></line>
-                            </svg>
-                            <span>Install App</span>
-                        </button>
-                    </div>
+                    <a href="privacy.html">Privacy &amp; Complaints</a>
+                    <a href="https://github.com/skillfulquota/High-School-Memories" target="_blank"
+                        rel="noopener noreferrer">GitHub ↗</a>
                 </div>
             </details>
+
         </nav>
     </header>
+
     <main>
-        <!-- about section -->
-        <section class="about" id="description">
-            <p class="eyebrow">A JOURNEY THROUGH THE WONDERS OF SCIENCE</p>
-            <h1>Some moments worth revisiting and looking forward <span>again.</span></h1>
-            <p class="about-desc">A 6-day Science Seminar at Jagadish Bose National Science Talent Search with friends.
-                Lectures, labs, ideas, and a whole week of memories we made together.</p>
-            <a href="#gallery-section">Explore Gallery <span class="xarrow">↓</span></a>
+
+        <!-- Hero banner -->
+        <section class="banner" id="description">
+
+            <img class="art" src="jbnsts/IMG-20250321-WA0021 (2).jpg" alt="" fetchpriority="high">
+
+            <div class="banner-content">
+
+                <img class="cover" src="jbnsts/IMG-20250318-WA0002.jpg" alt="A memory from the JBNSTS science seminar"
+                    fetchpriority="high">
+
+                <div class="info">
+
+                    <p class="banner-eyebrow">SCIENCE &amp; LEARNING</p>
+
+                    <h1>JBNSTS Science Seminar</h1>
+
+                    <p class="source">
+                        A journey of curiosity, discovery and friendship.
+                    </p>
+
+                    <p class="desc">
+                        A collection of moments from our JBNSTS experience.
+                        From exploring scientific ideas to sharing unforgettable
+                        experiences, these are memories worth preserving.
+                    </p>
+
+                    <div class="banner-meta">
+                        <span>2025</span>
+                        <span class="meta-dot"></span>
+                        <span>High School Memories</span>
+                    </div>
+
+                    <ul class="tags">
+                        <li>Science</li>
+                        <li>Learning</li>
+                        <li>Experiences</li>
+                    </ul>
+
+                    <a href="#masonry" class="btn">
+                        Explore Memories
+                        <span class="btn-arrow" aria-hidden="true">↗</span>
+                    </a>
+
+                </div>
+            </div>
         </section>
 
-        <!-- gallary section -->
+        <!-- Gallery -->
         <section class="gallery-section" id="gallery-section">
+
             <div class="section-heading">
                 <div>
                     <p class="eyebrow">THE COLLECTION</p>
                     <h2>Our Gallery</h2>
                 </div>
+
                 <p class="section-sub">Every picture has a story.</p>
             </div>
+
+            <div class="masonry" id="masonry"></div>
+
         </section>
 
-        <section class="gallery-contents">
-            <div class="masonry" id="masonry"></div>
-        </section>
     </main>
 
-
-
-
-
-
-
-
-
+    <!-- Footer -->
     <footer class="footer" id="footer">
 
         <div class="footer-content">
 
             <h3>High School Memories.</h3>
 
-            <p>
-                Designed & Developed by Sk Sakib
-            </p>
+            <p>Designed &amp; Developed by Sk Sakib</p>
 
-            <p>
-                Made with HTML, CSS, and a little bit of creativity.
-            </p>
+            <p>Made with HTML, CSS, and a little bit of creativity.</p>
 
             <p class="footer-note">
-                A little website made for preserving valuable
-                memories forever within the abyss of the World Wide Web.
-                Contact me at <span class="email"><a href="mailto:s87560921@gmail.com">Email:
-                        s87560921@gmail.com</a></span> for any queries or suggestions.
+                A little website made for preserving valuable memories
+                forever within the abyss of the World Wide Web.
+                Contact me at
+                <span class="email">
+                    <a href="mailto:s87560921@gmail.com">s87560921@gmail.com</a>
+                </span>
+                for any queries or suggestions.
             </p>
 
-            <a href="https://github.com/skillfulquota/High-School-Memories" target="_blank" class="github-link">
+            <a href="https://github.com/skillfulquota/High-School-Memories" target="_blank" rel="noopener noreferrer"
+                class="github-link">
                 Visit my GitHub ↗
             </a>
-            <p>Note: To download an image, right-click on it and select "Save Image As...".</p>
+
+            <p class="download-note">
+                To save an image, right-click it and select "Save Image As..."
+            </p>
+
         </div>
 
         <div class="copyright">
             © 2026 | Project High School Memories
         </div>
 
+        <div class="status-bar">
+
+            <a href="index.html" aria-label="Home">
+                <i data-lucide="house"></i>
+            </a>
+
+            <a href="index.html#searchWrapper" aria-label="Search">
+                <i data-lucide="search"></i>
+            </a>
+
+            <button id="shareButton" aria-label="Share">
+                <i data-lucide="share-2"></i>
+            </button>
+
+            <a aria-label="Upload" href="upload.html">
+                <i data-lucide="plus"></i>
+            </a>
+
+        </div>
+        <script>
+            const shareButton = document.getElementById("shareButton");
+
+            shareButton.addEventListener("click", async () => {
+                const shareData = {
+                    title: "JBNSTS Memories | High School Memories",
+                    text: "Hey! Visit our JBNSTS Gallery and explore some wonderful memories and photographs!",
+                    url: window.location.href
+                };
+
+                try {
+                    if (navigator.share) {
+                        await navigator.share(shareData);
+                    } else {
+                        await navigator.clipboard.writeText(
+                            `${shareData.text}\n${shareData.url}`
+                        );
+                        alert("Gallery link copied!");
+                    }
+                } catch (error) {
+                    if (error.name !== "AbortError") {
+                        console.error("Sharing failed:", error);
+                    }
+                }
+            });
+        </script>
+
+        <script>
+            lucide.createIcons();
+        </script>
+
+
     </footer>
 
-
-
-
-
-
-    <!-- script for images in div masonry -->
-
-
+    <!-- Gallery images -->
     <script>
-        const images = ["IMG-20250318-WA0020.jpg", "20241129_230634-COLLAGE.jpg", "IMG-20250320-WA0009.jpg", "4F42310A-4B52-4BC9-AA43-9069FBF0897F_4_5005_c.jpeg", "20250401_125228-COLLAGE.jpg", "IMG-20250318-WA0022.jpg", "IMG-20250320-WA0010.jpg", "IMG-20241027-WA0061.jpg", "IMG-20250318-WA0023.jpg", "IMG-20250321-WA0002(1).jpg", "IMG-20241027-WA0064~2.jpg", "IMG-20250318-WA0024.jpg", "IMG-20250321-WA0003.jpg", "IMG-20241027-WA0066.jpg", "IMG-20250318-WA0028.jpg", "IMG-20250321-WA0005.jpg", "IMG-20241027-WA0068.jpg", "IMG-20250319-WA0002.jpg", "IMG-20250321-WA0006.jpg", "IMG-20250318-WA0002.jpg", "IMG-20250320-WA0001.jpg", "IMG-20250321-WA0009.jpg", "IMG-20250318-WA0003.jpg", "IMG-20250320-WA0002-COLLAGE.jpg", "IMG-20250321-WA0012.jpg", "IMG-20250318-WA0007.jpg", "IMG-20250320-WA0002(1).jpg", "IMG-20250321-WA0013.jpg", "IMG-20250318-WA0008.jpg", "IMG-20250320-WA0003.jpg", "IMG-20250321-WA0015.jpg", "IMG-20250318-WA0012.jpg", "IMG-20250320-WA0004.jpg", "IMG-20250321-WA0020.jpg", "IMG-20250318-WA0014 (2).jpg", "IMG-20250320-WA0005 (2).jpg", "IMG-20250321-WA0021 (2).jpg", "IMG-20250318-WA0014.jpg", "IMG-20250320-WA0005.jpg", "IMG-20250321-WA0021.jpg", "IMG-20250318-WA0017.jpg", "IMG-20250320-WA0006 (2).jpg", "IMG-20250321-WA0023 (2).jpg", "IMG-20250318-WA0019 (2).jpg", "IMG-20250320-WA0006.jpg", "IMG-20250321-WA0023.jpg", "IMG-20250318-WA0019 (3).jpg", "IMG-20250320-WA0008 (2).jpg", "IMG-20250318-WA0019.jpg", "IMG-20250320-WA0008.jpg"];
+        const images = [
+            "IMG-20250318-WA0020.jpg",
+            "20241129_230634-COLLAGE.jpg",
+            "IMG-20250320-WA0009.jpg",
+            "20250401_125228-COLLAGE.jpg",
+            "IMG-20250318-WA0022.jpg",
+            "IMG-20250320-WA0010.jpg",
+            "IMG-20241027-WA0061.jpg",
+            "IMG-20250318-WA0023.jpg",
+            "IMG-20250321-WA0002(1).jpg",
+            "IMG-20241027-WA0064~2.jpg",
+            "IMG-20250318-WA0024.jpg",
+            "IMG-20250321-WA0003.jpg",
+            "IMG-20241027-WA0066.jpg",
+            "IMG-20250318-WA0028.jpg",
+            "IMG-20250321-WA0005.jpg",
+            "IMG-20241027-WA0068.jpg",
+            "IMG-20250319-WA0002.jpg",
+            "IMG-20250321-WA0006.jpg",
+            "IMG-20250318-WA0002.jpg",
+            "IMG-20250320-WA0001.jpg",
+            "IMG-20250321-WA0009.jpg",
+            "IMG-20250318-WA0003.jpg",
+            "IMG-20250320-WA0002-COLLAGE.jpg",
+            "IMG-20250321-WA0012.jpg",
+            "IMG-20250318-WA0007.jpg",
+            "IMG-20250320-WA0002(1).jpg",
+            "IMG-20250321-WA0013.jpg",
+            "IMG-20250318-WA0008.jpg",
+            "IMG-20250320-WA0003.jpg",
+            "IMG-20250321-WA0015.jpg",
+            "IMG-20250318-WA0012.jpg",
+            "IMG-20250320-WA0004.jpg",
+            "IMG-20250321-WA0020.jpg",
+            "IMG-20250318-WA0014 (2).jpg",
+            "IMG-20250320-WA0005 (2).jpg",
+            "IMG-20250321-WA0021 (2).jpg",
+            "IMG-20250318-WA0014.jpg",
+            "IMG-20250320-WA0005.jpg",
+            "IMG-20250321-WA0021.jpg",
+            "IMG-20250318-WA0017.jpg",
+            "IMG-20250320-WA0006 (2).jpg",
+            "IMG-20250321-WA0023 (2).jpg",
+            "IMG-20250318-WA0019 (2).jpg",
+            "IMG-20250320-WA0006.jpg",
+            "IMG-20250321-WA0023.jpg",
+            "IMG-20250318-WA0019 (3).jpg",
+            "IMG-20250320-WA0008 (2).jpg",
+            "IMG-20250318-WA0019.jpg",
+            "IMG-20250320-WA0008.jpg"
+        ];
 
-        document.getElementById('masonry').innerHTML = images.map(f => `<div class="item"><img src="jbnsts/${encodeURI(f)}" alt="JBNSTS memory photograph" loading="lazy"></div>`).join('');
+        const masonry = document.getElementById("masonry");
+        const fragment = document.createDocumentFragment();
+
+        images.forEach((filename, index) => {
+            const item = document.createElement("div");
+            item.className = "item";
+
+            const img = document.createElement("img");
+            img.src = `jbnsts/${encodeURIComponent(filename)}`;
+            img.alt = `JBNSTS seminar memory ${index + 1}`;
+            img.loading = "lazy";
+            img.decoding = "async";
+
+            item.appendChild(img);
+            fragment.appendChild(item);
+        });
+
+        masonry.appendChild(fragment);
     </script>
-    <script src="pwa.js" defer></script>
+    <script>
+        const navbar = document.querySelector(".navbar");
+
+        window.addEventListener("scroll", () => {
+            navbar.classList.toggle("scrolled", window.scrollY > 100);
+        }, { passive: true });
+    </script>
+
 </body>
 
 </html>

@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Photographs | High School Memories</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <meta name="description"
+        content="Submit your high school photographs and memories to the High School Memories archive. Upload directly to our Google Drive curated collection.">
+    <meta name="application-name" content="High School Memories">
+    <meta property="og:site_name" content="High School Memories">
+    <meta property="og:title" content="Submit Photographs | High School Memories">
+    <meta property="og:description" content="Share your school memories, photographs and moments with the community.">
+    <!-- Replace https://YOUR-PAGES-PROJECT.pages.dev/ with your assigned Cloudflare Pages URL or custom domain once known -->
+    <meta property="og:url" content="https://YOUR-PAGES-PROJECT.pages.dev/upload.html">
+
+    <link rel="stylesheet" href="upload.css">
+    <link rel="stylesheet" href="pwa.css">
+    <meta name="theme-color" content="#071B2D">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Memories">
+    <link rel="canonical" href="https://YOUR-PAGES-PROJECT.pages.dev/upload.html">
+
+    <link rel="icon" type="image/ico" href="favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+
+    <link rel="manifest" href="site.webmanifest">
+</head>
+
+<body>
+
+    <!-- Top Navigation Bar -->
+    <header class="navbar">
+        <nav class="nav-container">
+            <a href="index.html" class="brand" aria-label="High School Memories Home">
+                <img src="High School Memories Emblem.png" alt="High School Memories logo">
+                <span>High School Memories</span>
+            </a>
+
+            <!-- Dropdown menu -->
+            <details class="dropdown">
+                <summary aria-haspopup="true">
+                    <span>Explore</span>
+                    <span class="arrow" aria-hidden="true">▼</span>
+                </summary>
+
+                <div class="dropdown-menu">
+                    <a href="index.html">Home</a>
+                    <a href="index.html#description">About</a>
+                    <a href="index.html#galleries">Galleries</a>
+                    <a href="upload.html" class="active">Upload Photos</a>
+                    <a href="#footer">Credits</a>
+                    <a href="privacy.html">Privacy &amp; Complaints</a>
+                    <a href="https://github.com/skillfulquota/High-School-Memories" target="_blank"
+                        rel="noopener noreferrer">GitHub ↗</a>
+                    <div class="pwa-install-item" id="pwaInstallItem" style="display: none;">
+                        <button id="pwaInstallBtn" class="pwa-install-btn" type="button"
+                            aria-label="Install High School Memories App">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            <span>Install App</span>
+                        </button>
+                    </div>
+                </div>
+            </details>
+        </nav>
+    </header>
+
+    <main class="main-content">
+
+        <!-- Hero / Intro Banner -->
+        <section class="portal-hero">
+            <div class="hero-glow" aria-hidden="true"></div>
+            <div class="hero-container">
+                <div class="hero-badge">
+                    <i data-lucide="camera" class="hero-badge-icon"></i>
+                    <span>CONTRIBUTOR ARCHIVE PORTAL</span>
+                </div>
+                <h1>Submit Your <span>Photographs</span></h1>
+                <p class="hero-description">
+                    Help us preserve the stories, friendships, and milestone moments that made our school days unforgettable.
+                    Submitted photographs are verified and archived into our Google Drive collection.
+                </p>
+                <div class="hero-features">
+                    <div class="feature-item">
+                        <i data-lucide="shield-check"></i>
+                        <span>Curated &amp; Private</span>
+                    </div>
+                    <div class="feature-item">
+                        <i data-lucide="cloud-upload"></i>
+                        <span>Direct Cloud Storage</span>
+                    </div>
+                    <div class="feature-item">
+                        <i data-lucide="sparkles"></i>
+                        <span>High-Res Preservation</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Form Section -->
+        <section class="submission-section" id="submission-portal">
+            <div class="portal-container">
+
+                <!-- Main Submission Card -->
+                <div class="portal-card" id="formCard">
+
+                    <!-- Form Header -->
+                    <div class="card-header">
+                        <div class="header-titles">
+                            <h2>Photo Submission Form</h2>
+                            <p>Complete the details below to contribute your memories to the archive.</p>
+                        </div>
+                        <div class="header-indicator">
+                            <span class="step-badge">Archive Intake</span>
+                        </div>
+                    </div>
+
+                    <!-- Submission Form -->
+                    <form id="photoSubmissionForm" novalidate autocomplete="on">
+
+                        <!-- Honeypot field for bot protection -->
+                        <div class="form-honeypot" aria-hidden="true" style="display: none;">
+                            <label for="website_hp">Leave this field blank</label>
+                            <input type="text" id="website_hp" name="website_hp" tabindex="-1" autocomplete="off">
+                        </div>
+
+                        <!-- SECTION 1: Contributor Information -->
+                        <fieldset class="form-section">
+                            <legend class="section-legend">
+                                <span class="legend-num">1</span>
+                                <span class="legend-text">Contributor Information</span>
+                            </legend>
+
+                            <div class="input-grid">
+                                <!-- Full Name -->
+                                <div class="form-group" id="groupFullName">
+                                    <label for="fullName">
+                                        Full Name <span class="required" aria-hidden="true">*</span>
+                                    </label>
+                                    <div class="input-wrapper">
+                                        <i data-lucide="user" class="input-icon"></i>
+                                        <input type="text" id="fullName" name="fullName" required
+                                            placeholder="e.g. Sk Sakib" autocomplete="name"
+                                            minlength="2" maxlength="80">
+                                    </div>
+                                    <span class="field-error" id="fullNameError" role="alert" aria-live="polite"></span>
+                                    <span class="field-hint">Your name will be credited with the submission.</span>
+                                </div>
+
+                                <!-- Email Address -->
+                                <div class="form-group" id="groupEmail">
+                                    <label for="email">
+                                        Email Address <span class="required" aria-hidden="true">*</span>
+                                    </label>
+                                    <div class="input-wrapper">
+                                        <i data-lucide="mail" class="input-icon"></i>
+                                        <input type="email" id="email" name="email" required
+                                            placeholder="sk.sakib@example.com" autocomplete="email"
+                                            maxlength="100">
+                                    </div>
+                                    <span class="field-error" id="emailError" role="alert" aria-live="polite"></span>
+                                    <span class="field-hint">Used strictly for submission confirmation and queries.</span>
+                                </div>
+
+                                <!-- Mobile Number (Optional) -->
+                                <div class="form-group" id="groupMobile">
+                                    <label for="mobileNumber">
+                                        Mobile Number <span class="optional">(Optional)</span>
+                                    </label>
+                                    <div class="input-wrapper">
+                                        <i data-lucide="phone" class="input-icon"></i>
+                                        <input type="tel" id="mobileNumber" name="mobileNumber"
+                                            placeholder="+91 98765 43210" autocomplete="tel"
+                                            maxlength="20">
+                                    </div>
+                                    <span class="field-error" id="mobileError" role="alert" aria-live="polite"></span>
+                                    <span class="field-hint">Optional phone or WhatsApp contact for attribution queries.</span>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <!-- SECTION 2: Gallery Destination -->
+                        <fieldset class="form-section">
+                            <legend class="section-legend">
+                                <span class="legend-num">2</span>
+                                <span class="legend-text">Gallery Destination</span>
+                            </legend>
+
+                            <!-- Gallery Preference Segmented Control -->
+                            <div class="form-group">
+                                <label class="label-group-title">
+                                    Gallery Preference <span class="required" aria-hidden="true">*</span>
+                                </label>
+                                <div class="segmented-control" role="radiogroup" aria-label="Gallery preference">
+                                    <label class="segmented-option">
+                                        <input type="radio" name="galleryPreference" id="prefExisting" value="existing" checked>
+                                        <span class="segmented-pill">
+                                            <i data-lucide="folder" class="pill-icon"></i>
+                                            <span>Existing Gallery</span>
+                                        </span>
+                                    </label>
+                                    <label class="segmented-option">
+                                        <input type="radio" name="galleryPreference" id="prefNew" value="new">
+                                        <span class="segmented-pill">
+                                            <i data-lucide="folder-plus" class="pill-icon"></i>
+                                            <span>New Gallery</span>
+                                        </span>
+                                    </label>
+                                </div>
+                                <span class="field-hint" id="preferenceHint">
+                                    Add your photos to an already published album or request a new album.
+                                </span>
+                            </div>
+
+                            <!-- Gallery Name Input -->
+                            <div class="form-group" id="groupGalleryName">
+                                <div class="label-row">
+                                    <label for="galleryName">
+                                        Gallery Name <span class="required" aria-hidden="true">*</span>
+                                    </label>
+                                    <span class="char-counter" id="galleryNameCount" aria-hidden="true">0/100</span>
+                                </div>
+
+                                <div class="input-wrapper">
+                                    <i data-lucide="image" class="input-icon"></i>
+                                    <input type="text" id="galleryName" name="galleryName" required
+                                        placeholder="e.g. JBNSTS Science Seminar"
+                                        list="existingGalleries"
+                                        autocomplete="off" maxlength="100">
+                                </div>
+
+                                <!-- Datalist for fast selection -->
+                                <datalist id="existingGalleries">
+                                    <option value="JBNSTS Science Seminar">Published Gallery</option>
+                                    <option value="Annual Sports Meet 2024">Proposed Gallery</option>
+                                    <option value="Science Exhibition &amp; Fair">Proposed Gallery</option>
+                                    <option value="Cultural Fest &amp; Teachers' Day">Proposed Gallery</option>
+                                    <option value="Farewell &amp; Graduation 2025">Proposed Gallery</option>
+                                </datalist>
+
+                                <!-- Quick Suggestions Chips -->
+                                <div class="quick-chips" id="quickChipsContainer">
+                                    <span class="chips-label">Quick select:</span>
+                                    <button type="button" class="chip-btn" data-gallery="JBNSTS Science Seminar">
+                                        JBNSTS Science Seminar
+                                    </button>
+                                    <button type="button" class="chip-btn" data-gallery="Annual Sports Meet">
+                                        Annual Sports Meet
+                                    </button>
+                                    <button type="button" class="chip-btn" data-gallery="Cultural Fest">
+                                        Cultural Fest
+                                    </button>
+                                </div>
+
+                                <span class="field-error" id="galleryNameError" role="alert" aria-live="polite"></span>
+                                <span class="field-hint" id="galleryNameHint">
+                                    Choose an existing album from the list or type its name.
+                                </span>
+                            </div>
+
+                            <!-- Optional Memory Context / Caption -->
+                            <div class="form-group">
+                                <label for="storyNotes">
+                                    Memory Notes &amp; Context <span class="optional">(Optional)</span>
+                                </label>
+                                <div class="input-wrapper textarea-wrapper">
+                                    <textarea id="storyNotes" name="storyNotes" rows="3"
+                                        placeholder="Add any helpful context, year, people in the photos, or fond memories associated with these pictures..."
+                                        maxlength="500"></textarea>
+                                </div>
+                                <span class="field-hint">Helps the curators caption and date the photographs accurately.</span>
+                            </div>
+                        </fieldset>
+
+                        <!-- SECTION 3: Photographs Upload -->
+                        <fieldset class="form-section">
+                            <legend class="section-legend">
+                                <span class="legend-num">3</span>
+                                <span class="legend-text">Photographs</span>
+                            </legend>
+
+                            <!-- Dropzone Container -->
+                            <div class="upload-dropzone" id="dropZone" tabindex="0" role="button"
+                                aria-label="Upload photographs drop area. Press Enter to browse files.">
+                                <input type="file" id="fileInput" name="photographs" multiple
+                                    accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
+                                    class="visually-hidden">
+
+                                <div class="dropzone-content">
+                                    <div class="dropzone-icon-circle">
+                                        <i data-lucide="cloud-arrow-up" class="dropzone-icon"></i>
+                                    </div>
+                                    <div class="dropzone-text">
+                                        <p class="dropzone-title">
+                                            <span>Drag and drop photographs here</span> or <span class="browse-link">Browse files</span>
+                                        </p>
+                                        <p class="dropzone-subtitle">
+                                            High quality JPEG, PNG, WebP or HEIC • Up to 15MB per photo • Max 15 photos per batch
+                                        </p>
+                                    </div>
+                                    <div class="dropzone-tags">
+                                        <span class="tag-badge"><i data-lucide="check" class="tag-icon"></i> Auto-Optimized</span>
+                                        <span class="tag-badge"><i data-lucide="check" class="tag-icon"></i> Drive Preserved</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <span class="field-error" id="filesError" role="alert" aria-live="polite"></span>
+
+                            <!-- Upload Queue / Previews Header -->
+                            <div class="queue-toolbar" id="queueToolbar" style="display: none;">
+                                <div class="queue-stats">
+                                    <span class="queue-count" id="queueCount">0 photographs selected</span>
+                                    <span class="queue-size" id="queueSize">(0.0 MB total)</span>
+                                </div>
+                                <div class="queue-actions">
+                                    <button type="button" class="btn-text-action" id="addMoreBtn">
+                                        <i data-lucide="plus" class="btn-icon"></i> Add More
+                                    </button>
+                                    <button type="button" class="btn-text-action btn-danger-action" id="clearAllBtn">
+                                        <i data-lucide="trash-2" class="btn-icon"></i> Clear All
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Dynamic Preview Grid -->
+                            <div class="preview-grid" id="previewGrid" aria-live="polite"></div>
+                        </fieldset>
+
+                        <!-- SECTION 4: Consent & Submission -->
+                        <div class="form-bottom-bar">
+                            <div class="consent-group">
+                                <label class="checkbox-label" for="termsConsent">
+                                    <input type="checkbox" id="termsConsent" name="termsConsent" required>
+                                    <span class="custom-checkbox" aria-hidden="true"></span>
+                                    <span class="checkbox-text">
+                                        I confirm that I own or have permission to share these photographs, and I agree to the
+                                        <a href="privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+                                        and respectful community archive guidelines.
+                                    </span>
+                                </label>
+                                <span class="field-error" id="consentError" role="alert" aria-live="polite"></span>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="submit-action-wrapper">
+                                <button type="submit" class="submit-button" id="submitBtn">
+                                    <span class="button-content">
+                                        <i data-lucide="send" class="btn-submit-icon"></i>
+                                        <span id="submitBtnText">Submit Photographs</span>
+                                    </span>
+                                    <span class="button-loader" id="buttonLoader" aria-hidden="true" style="display: none;">
+                                        <span class="spinner"></span>
+                                        <span id="buttonLoaderText">Preparing...</span>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <!-- Live Upload Progress Card (Hidden initially) -->
+                <div class="portal-card progress-card" id="progressCard" style="display: none;" role="status" aria-live="polite">
+                    <div class="progress-hero">
+                        <div class="pulse-ring">
+                            <i data-lucide="upload" class="progress-hero-icon"></i>
+                        </div>
+                        <h2 id="progressTitle">Archiving Your Photographs...</h2>
+                        <p id="progressSubtitle">Please keep this browser window open while your photographs are transferred to Google Drive.</p>
+                    </div>
+
+                    <!-- Progress Bar Container -->
+                    <div class="progress-container">
+                        <div class="progress-bar-track">
+                            <div class="progress-bar-fill" id="progressBarFill" style="width: 0%;"></div>
+                        </div>
+                        <div class="progress-metrics">
+                            <span class="progress-step-text" id="progressStepText">Initializing upload session...</span>
+                            <span class="progress-percent-text" id="progressPercentText">0%</span>
+                        </div>
+                    </div>
+
+                    <!-- Stage Checklist -->
+                    <div class="progress-stages">
+                        <div class="stage-item" id="stageValidating">
+                            <div class="stage-dot"></div>
+                            <span class="stage-label">Validating photographs &amp; metadata</span>
+                        </div>
+                        <div class="stage-item" id="stageCompressing">
+                            <div class="stage-dot"></div>
+                            <span class="stage-label">Optimizing image payloads</span>
+                        </div>
+                        <div class="stage-item" id="stageUploading">
+                            <div class="stage-dot"></div>
+                            <span class="stage-label">Transferring to Google Drive storage</span>
+                        </div>
+                        <div class="stage-item" id="stageFinalizing">
+                            <div class="stage-dot"></div>
+                            <span class="stage-label">Recording submission receipt</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Success Confirmation Card (Hidden initially) -->
+                <div class="portal-card success-card" id="successCard" style="display: none;" role="region" aria-label="Submission success confirmation">
+                    <div class="success-header">
+                        <div class="success-icon-badge">
+                            <i data-lucide="check-circle" class="success-icon"></i>
+                        </div>
+                        <h2>Photographs Successfully Received!</h2>
+                        <p class="success-lead">
+                            Thank you for contributing to High School Memories. Your photographs have been securely uploaded to our Google Drive repository and queued for archival display.
+                        </p>
+                    </div>
+
+                    <!-- Submission Summary Ticket -->
+                    <div class="receipt-ticket">
+                        <div class="ticket-header">
+                            <span class="ticket-label">SUBMISSION RECEIPT</span>
+                            <span class="ticket-id" id="receiptId">#HSM-000000</span>
+                        </div>
+                        <div class="ticket-body">
+                            <div class="ticket-row">
+                                <span class="ticket-key">Contributor:</span>
+                                <span class="ticket-val" id="receiptName">—</span>
+                            </div>
+                            <div class="ticket-row">
+                                <span class="ticket-key">Email:</span>
+                                <span class="ticket-val" id="receiptEmail">—</span>
+                            </div>
+                            <div class="ticket-row" id="receiptMobileRow" style="display: none;">
+                                <span class="ticket-key">Mobile:</span>
+                                <span class="ticket-val" id="receiptMobile">—</span>
+                            </div>
+                            <div class="ticket-row">
+                                <span class="ticket-key">Gallery:</span>
+                                <span class="ticket-val" id="receiptGallery">—</span>
+                            </div>
+                            <div class="ticket-row">
+                                <span class="ticket-key">Photos Submitted:</span>
+                                <span class="ticket-val" id="receiptPhotoCount">—</span>
+                            </div>
+                            <div class="ticket-row">
+                                <span class="ticket-key">Timestamp:</span>
+                                <span class="ticket-val" id="receiptTimestamp">—</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action buttons -->
+                    <div class="success-actions">
+                        <button type="button" class="btn-primary-action" id="submitAnotherBtn">
+                            <i data-lucide="plus-circle"></i> Submit More Photographs
+                        </button>
+                        <a href="index.html" class="btn-secondary-action">
+                            <i data-lucide="home"></i> Return to Homepage
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Error Card (Hidden initially) -->
+                <div class="portal-card error-card" id="errorCard" style="display: none;" role="alert">
+                    <div class="error-header">
+                        <div class="error-icon-badge">
+                            <i data-lucide="alert-triangle" class="error-icon"></i>
+                        </div>
+                        <h2>Submission Could Not Be Completed</h2>
+                        <p id="errorMessageText">
+                            An unexpected issue occurred while transferring your photos to Google Drive.
+                        </p>
+                    </div>
+                    <div class="error-actions">
+                        <button type="button" class="btn-primary-action" id="retrySubmitBtn">
+                            <i data-lucide="refresh-cw"></i> Try Again
+                        </button>
+                        <button type="button" class="btn-secondary-action" id="returnToFormBtn">
+                            <i data-lucide="edit-3"></i> Edit Submission Details
+                        </button>
+                    </div>
+                    <p class="error-support-note">
+                        Need assistance? You can also email your photos directly to
+                        <a href="mailto:s87560921@gmail.com">s87560921@gmail.com</a>.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Information & FAQ Section -->
+        <section class="portal-info-section">
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-icon"><i data-lucide="shield"></i></div>
+                    <h3>Curator Verification</h3>
+                    <p>Every submission is reviewed by our archival team before publication to maintain quality, respectful presentation, and privacy standards.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon"><i data-lucide="hard-drive"></i></div>
+                    <h3>Google Drive Archiving</h3>
+                    <p>Images are stored in original resolution within dedicated, timestamped gallery folders on Google Drive, ensuring long-term digital preservation.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon"><i data-lucide="user-x"></i></div>
+                    <h3>Respect &amp; Privacy</h3>
+                    <p>You or anyone pictured can request photograph updates or removals at any time via our simple <a href="privacy.html">Privacy &amp; Complaints</a> portal.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+        <div class="footer-content">
+            <h3>High School Memories.</h3>
+            <p>Designed &amp; Developed by Sk Sakib</p>
+            <p>Made with HTML, CSS, and a little bit of creativity.</p>
+            <p class="footer-note">
+                A little website made for preserving valuable
+                memories forever within the abyss of the World Wide Web.
+                Contact me at <span class="email"><a href="mailto:s87560921@gmail.com">Email:
+                        s87560921@gmail.com</a></span> for any queries or suggestions.
+            </p>
+            <a href="https://github.com/skillfulquota/High-School-Memories" target="_blank" class="github-link"
+                rel="noopener noreferrer">
+                Visit my GitHub ↗
+            </a>
+        </div>
+        <div class="copyright">
+            © 2026 | Project High School Memories
+        </div>
+    </footer>
+
+    <!-- Floating Dock Status Bar -->
+    <div class="status-bar" role="navigation" aria-label="Quick Navigation">
+        <a href="index.html" aria-label="Home">
+            <i data-lucide="house"></i>
+        </a>
+        <a href="index.html#searchWrapper" aria-label="Search">
+            <i data-lucide="search"></i>
+        </a>
+        <button id="shareButton" aria-label="Share">
+            <i data-lucide="share-2"></i>
+        </button>
+        <a aria-label="Upload Photographs" href="upload.html" class="active">
+            <i data-lucide="plus"></i>
+        </a>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Share button handler
+        const shareButton = document.getElementById("shareButton");
+        if (shareButton) {
+            shareButton.addEventListener("click", async () => {
+                const shareData = {
+                    title: "Submit Photographs | High School Memories",
+                    text: "Contribute your school memories and photographs to the High School Memories archive!",
+                    url: window.location.href
+                };
+
+                try {
+                    if (navigator.share) {
+                        await navigator.share(shareData);
+                    } else {
+                        await navigator.clipboard.writeText(shareData.url);
+                        alert("Submission portal link copied!");
+                    }
+                } catch (error) {
+                    if (error.name !== "AbortError") {
+                        console.error("Sharing failed:", error);
+                    }
+                }
+            });
+        }
+    </script>
+    <script>
+        // Initialize Lucide icons
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    </script>
+    <script src="upload.js" defer></script>
+    <script src="pwa.js" defer></script>
+
+</body>
+
+</html>

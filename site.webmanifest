@@ -51,6 +51,19 @@
       ]
     },
     {
+      "name": "Submit Photos",
+      "short_name": "Upload",
+      "description": "Contribute photographs to High School Memories",
+      "url": "./upload.html",
+      "icons": [
+        {
+          "src": "favicon/android-chrome-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
       "name": "Privacy & Complaints",
       "short_name": "Privacy",
       "description": "Report an image or privacy concerns",
