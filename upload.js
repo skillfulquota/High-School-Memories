@@ -20,7 +20,7 @@
          * Replace with your deployed Google Apps Script Web App URL:
          * Example: 'https://script.google.com/macros/s/AKfycbx.../exec'
          */
-        APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbz_REPLACE_WITH_YOUR_DEPLOYED_WEB_APP_URL/exec',
+        APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbwEJqPiaH-9Zv08vt8KMoEjG8iU62wLiReqh_t8nrk9cFVZNiz61Lk5wr9FTzR1uD_r/exec',
 
         MAX_FILES: 15,
         MAX_RAW_FILE_SIZE_BYTES: 15 * 1024 * 1024, // 15MB limit per file before compression
