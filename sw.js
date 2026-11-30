@@ -1,10 +1,10 @@
 /* =========================================================================
    High School Memories - Production Progressive Web App Service Worker
-   Version: 2.0.0 (Cloudflare Pages Root Migration)
+   Version: 2.1.0 (Fix SW navigation redirect handling)
    Scope: Configured to support root domain (/) and subdirectory deployments.
    ========================================================================= */
 
-const CACHE_VERSION = 'hsm-v2.0.0';
+const CACHE_VERSION = 'hsm-v2.1.0';
 const STATIC_CACHE = `hsm-static-${CACHE_VERSION}`;
 const PAGES_CACHE = `hsm-pages-${CACHE_VERSION}`;
 const IMAGES_CACHE = `hsm-images-${CACHE_VERSION}`;
@@ -152,51 +152,83 @@ self.addEventListener('fetch', (event) => {
 });
 
 /**
- * Strategy: Network-First for HTML pages with Cache fallback and offline page
+ * Strategy: Network-First for HTML pages with Cache fallback and offline page.
+ *
+ * KEY FIX (v2.1.0): Use { redirect: 'follow' } so the SW transparently follows
+ * any HTTP 301/302 redirect that Cloudflare issues for extensionless URLs
+ * (e.g. /jbnsts-gall → /jbnsts-gall.html). Without this, the SW receives the
+ * raw redirect response, which:
+ *   - Has .ok === false  → old code fell through to cache → returned offline.html
+ *   - WebKit outright rejects redirect responses from SWs (WebKitInternal:O error)
+ *   - Chrome fails with ERR_FAILED for the same reason
+ *
+ * With { redirect: 'follow' }, fetch() follows the redirect internally and the SW
+ * receives the final 200 HTML response — no redirect ever surfaces to the page.
  */
 async function handleNavigationRequest(request) {
   try {
-    const networkResponse = await fetch(request);
-    if (networkResponse && networkResponse.ok) {
+    // Always follow redirects: SW must NEVER return a redirect response to the page.
+    // redirect:'follow' is the default for window fetch but NOT guaranteed in SW fetch,
+    // so we set it explicitly.
+    const networkResponse = await fetch(request, { redirect: 'follow' });
+
+    // networkResponse.type === 'opaqueredirect' means redirect:'manual' was used and
+    // a redirect leaked through — should never happen with redirect:'follow', but guard anyway.
+    if (
+      networkResponse &&
+      networkResponse.ok &&
+      networkResponse.type !== 'opaqueredirect'
+    ) {
       const cache = await caches.open(PAGES_CACHE);
-      cache.put(request, networkResponse.clone());
+      // Cache under the *final* URL (after redirect) to avoid storing under the
+      // pre-redirect URL, which would cause a cache-redirect loop on next visit.
+      const cacheKey = networkResponse.url || request.url;
+      cache.put(cacheKey, networkResponse.clone());
       return networkResponse;
     }
+
+    // Network returned a non-ok, non-redirect response (e.g. 404, 500).
+    // Fall through to cache so we don't serve error pages offline.
   } catch (err) {
-    // Network failed or offline - fall through to cache
+    // Network genuinely failed (offline / DNS failure) — fall through to cache.
   }
 
-  // Check pages cache first, then static cache with ignoreSearch
+  // Try cache with the original request URL (ignoring query string)
   const cachedPage = await caches.match(request, { ignoreSearch: true });
   if (cachedPage) {
     return cachedPage;
   }
 
-  // Check matching by pathname (e.g. index.html vs ./)
+  // Try cache with the bare pathname (handles extensionless → .html and ./ → index.html)
   const url = new URL(request.url);
-  const fallbackKey = url.pathname.endsWith('/') ? `${url.pathname}index.html` : url.pathname;
-  const fallbackMatch = await caches.match(fallbackKey, { ignoreSearch: true });
-  if (fallbackMatch) {
-    return fallbackMatch;
+  const pathWithExt = url.pathname.endsWith('/')
+    ? url.pathname + 'index.html'
+    : url.pathname;
+  const pathMatch = await caches.match(pathWithExt, { ignoreSearch: true });
+  if (pathMatch) {
+    return pathMatch;
   }
 
-  // Specifically handle root domain (/) navigation on Cloudflare Pages
-  if (url.pathname === '/' || url.pathname.endsWith('/index.html')) {
-    const rootMatch = (await caches.match('./', { ignoreSearch: true })) || (await caches.match('index.html', { ignoreSearch: true }));
+  // Root-domain fallback: ./ and index.html are both precached under different keys
+  if (url.pathname === '/' || url.pathname === '/index.html') {
+    const rootMatch =
+      (await caches.match('./', { ignoreSearch: true })) ||
+      (await caches.match('index.html', { ignoreSearch: true }));
     if (rootMatch) {
       return rootMatch;
     }
   }
 
-  // Uncached page requested while offline -> return offline.html
+  // Last resort: serve the offline page
   const offlinePage = await caches.match('offline.html');
   if (offlinePage) {
     return offlinePage;
   }
 
-  return new Response('<h1>Offline</h1><p>High School Memories is currently offline.</p>', {
-    headers: { 'Content-Type': 'text/html' }
-  });
+  return new Response(
+    '<h1>Offline</h1><p>High School Memories is not available offline.</p>',
+    { headers: { 'Content-Type': 'text/html' } }
+  );
 }
 
 /**

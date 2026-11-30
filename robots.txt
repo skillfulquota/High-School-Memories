@@ -6,4 +6,4 @@ Allow: /
 Disallow: /temp/
 
 # Update this URL with your assigned Cloudflare Pages domain or custom domain once live
-Sitemap: https://YOUR-PAGES-PROJECT.pages.dev/sitemap.xml
+Sitemap: https://high-school-memories.pages.dev/sitemap.xml
