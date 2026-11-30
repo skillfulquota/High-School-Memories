@@ -3,7 +3,7 @@
   "short_name": "Memories",
   "description": "Explore our high school memories, photographs and experiences.",
   "id": "./",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
@@ -41,7 +41,7 @@
       "name": "Gallery",
       "short_name": "Gallery",
       "description": "Explore the JBNSTS Science Seminar Gallery",
-      "url": "./jbnsts-gall.html",
+      "url": "./jbnsts-gall",
       "icons": [
         {
           "src": "favicon/android-chrome-192x192.png",
@@ -54,7 +54,7 @@
       "name": "Submit Photos",
       "short_name": "Upload",
       "description": "Contribute photographs to High School Memories",
-      "url": "./upload.html",
+      "url": "./upload",
       "icons": [
         {
           "src": "favicon/android-chrome-192x192.png",
@@ -67,7 +67,7 @@
       "name": "Privacy & Complaints",
       "short_name": "Privacy",
       "description": "Report an image or privacy concerns",
-      "url": "./privacy.html",
+      "url": "./privacy",
       "icons": [
         {
           "src": "favicon/android-chrome-192x192.png",

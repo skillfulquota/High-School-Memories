@@ -1,8 +1,0 @@
-# Cloudflare Pages _redirects
-# Status 200 = internal rewrite (no HTTP redirect issued, SW never sees a 3xx)
-# This prevents the extensionless-URL → redirect → SW-redirect-error chain.
-
-/jbnsts-gall          /jbnsts-gall.html          200
-/privacy              /privacy.html               200
-/upload               /upload.html                200
-/offline              /offline.html               200

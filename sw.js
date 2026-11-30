@@ -1,10 +1,15 @@
 /* =========================================================================
    High School Memories - Production Progressive Web App Service Worker
-   Version: 2.1.0 (Fix SW navigation redirect handling)
-   Scope: Configured to support root domain (/) and subdirectory deployments.
+   Version: 2.2.0 (Cloudflare Clean URLs — extensionless routing)
+   Scope: Root domain (/) on Cloudflare Pages.
+
+   IMPORTANT: Cloudflare Pages Clean URLs is always active.
+   It permanently redirects page.html → /page (308).
+   All navigation URLs use extensionless paths. The SW precaches
+   extensionless URLs only, matching what Cloudflare actually serves.
    ========================================================================= */
 
-const CACHE_VERSION = 'hsm-v2.1.0';
+const CACHE_VERSION = 'hsm-v2.2.0';
 const STATIC_CACHE = `hsm-static-${CACHE_VERSION}`;
 const PAGES_CACHE = `hsm-pages-${CACHE_VERSION}`;
 const IMAGES_CACHE = `hsm-images-${CACHE_VERSION}`;
@@ -14,18 +19,19 @@ const ALL_CACHES = [STATIC_CACHE, PAGES_CACHE, IMAGES_CACHE];
 // Maximum number of gallery photographs to retain in the runtime cache
 const MAX_IMAGE_CACHE_ENTRIES = 60;
 
-// Essential Application Shell resources precached upon installation
-// All paths are relative to sw.js location so they resolve correctly
-// both at root (/) and under GitHub Pages (/High-School-Memories/)
+// PRECACHE_ASSETS must match the actual URLs Cloudflare serves.
+// Cloudflare Clean URLs serves HTML pages at extensionless paths:
+//   /jbnsts-gall  not  /jbnsts-gall.html
+// Exception: './' (root index) and static assets (CSS, JS, images)
+// which are always served at their literal filename.
 const PRECACHE_ASSETS = [
   './',
-  'index.html',
-  'jbnsts-gall.html',
-  'privacy.html',
-  'upload.html',
-  'offline.html',
+  'jbnsts-gall',
+  'privacy',
+  'upload',
+  'offline',
   'style.css',
-  'jbnsts-gall.css',
+  'gallery.css',
   'privacy.css',
   'upload.css',
   'upload.js',
@@ -154,43 +160,34 @@ self.addEventListener('fetch', (event) => {
 /**
  * Strategy: Network-First for HTML pages with Cache fallback and offline page.
  *
- * KEY FIX (v2.1.0): Use { redirect: 'follow' } so the SW transparently follows
- * any HTTP 301/302 redirect that Cloudflare issues for extensionless URLs
- * (e.g. /jbnsts-gall → /jbnsts-gall.html). Without this, the SW receives the
- * raw redirect response, which:
- *   - Has .ok === false  → old code fell through to cache → returned offline.html
- *   - WebKit outright rejects redirect responses from SWs (WebKitInternal:O error)
- *   - Chrome fails with ERR_FAILED for the same reason
+ * v2.2.0: Cloudflare Pages Clean URLs always redirects page.html → /page (308).
+ * All navigation requests arrive as extensionless URLs (/jbnsts-gall, /upload etc.)
+ * or as the root /. The SW fetches with redirect:'follow' so if any redirect still
+ * occurs (edge case), it follows through to the final HTML and never returns a
+ * redirect response to the browser (WebKit rejects those; Chrome fails with ERR_FAILED).
  *
- * With { redirect: 'follow' }, fetch() follows the redirect internally and the SW
- * receives the final 200 HTML response — no redirect ever surfaces to the page.
+ * Cache keys match PRECACHE_ASSETS: extensionless paths or './' for root.
  */
 async function handleNavigationRequest(request) {
   try {
-    // Always follow redirects: SW must NEVER return a redirect response to the page.
-    // redirect:'follow' is the default for window fetch but NOT guaranteed in SW fetch,
-    // so we set it explicitly.
+    // redirect:'follow' ensures the SW never returns a 3xx response to the page.
     const networkResponse = await fetch(request, { redirect: 'follow' });
 
-    // networkResponse.type === 'opaqueredirect' means redirect:'manual' was used and
-    // a redirect leaked through — should never happen with redirect:'follow', but guard anyway.
     if (
       networkResponse &&
       networkResponse.ok &&
       networkResponse.type !== 'opaqueredirect'
     ) {
       const cache = await caches.open(PAGES_CACHE);
-      // Cache under the *final* URL (after redirect) to avoid storing under the
-      // pre-redirect URL, which would cause a cache-redirect loop on next visit.
+      // Cache under the final URL (post-redirect) to avoid redirect-chain cache poisoning.
       const cacheKey = networkResponse.url || request.url;
       cache.put(cacheKey, networkResponse.clone());
       return networkResponse;
     }
 
-    // Network returned a non-ok, non-redirect response (e.g. 404, 500).
-    // Fall through to cache so we don't serve error pages offline.
+    // Network returned non-ok (e.g. 404, 500) — fall through to cache.
   } catch (err) {
-    // Network genuinely failed (offline / DNS failure) — fall through to cache.
+    // Network unavailable (offline / DNS failure) — fall through to cache.
   }
 
   // Try cache with the original request URL (ignoring query string)
@@ -199,28 +196,28 @@ async function handleNavigationRequest(request) {
     return cachedPage;
   }
 
-  // Try cache with the bare pathname (handles extensionless → .html and ./ → index.html)
+  // For root /, also try the './' precache key
   const url = new URL(request.url);
-  const pathWithExt = url.pathname.endsWith('/')
-    ? url.pathname + 'index.html'
-    : url.pathname;
-  const pathMatch = await caches.match(pathWithExt, { ignoreSearch: true });
-  if (pathMatch) {
-    return pathMatch;
+  if (url.pathname === '/') {
+    const rootMatch = await caches.match('./', { ignoreSearch: true });
+    if (rootMatch) return rootMatch;
   }
 
-  // Root-domain fallback: ./ and index.html are both precached under different keys
-  if (url.pathname === '/' || url.pathname === '/index.html') {
-    const rootMatch =
-      (await caches.match('./', { ignoreSearch: true })) ||
-      (await caches.match('index.html', { ignoreSearch: true }));
-    if (rootMatch) {
-      return rootMatch;
-    }
+  // For extensionless paths, also try the absolute pathname as a cache key
+  if (url.pathname !== '/') {
+    const pathMatch = await caches.match(url.pathname, { ignoreSearch: true });
+    if (pathMatch) return pathMatch;
+    // Also try without leading slash (relative key used during precache)
+    const relativeKey = url.pathname.replace(/^\//, '');
+    const relativeMatch = await caches.match(relativeKey, { ignoreSearch: true });
+    if (relativeMatch) return relativeMatch;
   }
 
-  // Last resort: serve the offline page
-  const offlinePage = await caches.match('offline.html');
+  // Last resort: serve the offline fallback page
+  // 'offline' is the extensionless precache key; also try absolute path
+  const offlinePage =
+    (await caches.match('offline', { ignoreSearch: true })) ||
+    (await caches.match('/offline', { ignoreSearch: true }));
   if (offlinePage) {
     return offlinePage;
   }
